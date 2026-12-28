@@ -1,0 +1,9 @@
+name = "ethotype"
+defaultTargets = ["Ethotype", "ethotype-format"]
+
+[[lean_lib]]
+name = "Ethotype"
+
+[[lean_exe]]
+name = "ethotype-format"
+root = "Main"

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, 'Liberation Sans', sans-serif" role="img">
+<title>A domain names one document. The document lists rules and proofs. A proof is about one rule and one contract. A rule stands on a model, and a proof can use a library that rests on the same model.</title>
+<rect x="1" y="1" width="1198" height="798" rx="18" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+<text x="40" y="56" font-size="20" font-weight="600" fill="#0969da" text-anchor="start">Changes when the publisher changes something</text>
+<rect x="40" y="78" width="330" height="104" rx="14" fill="#ddf4ff" stroke="#0969da" stroke-width="2.5"/>
+<text x="64" y="120" font-size="26" font-weight="700" fill="#0a3069" text-anchor="start">example.eth</text>
+<text x="64" y="154" font-size="20" font-weight="400" fill="#57606a" text-anchor="start">one record in the name</text>
+<path d="M376,130 L462,130" fill="none" stroke="#57606a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M449.0,121.0 L462.0,130.0 L449.0,139.0" fill="none" stroke="#57606a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="419" y="114" font-size="20" font-weight="500" fill="#57606a" text-anchor="middle">names</text>
+<rect x="470" y="78" width="690" height="104" rx="14" fill="#ddf4ff" stroke="#0969da" stroke-width="2.5"/>
+<text x="494" y="120" font-size="28" font-weight="700" fill="#0a3069" text-anchor="start">Document</text>
+<text x="494" y="154" font-size="20" font-weight="400" fill="#1f2328" text-anchor="start">rules, proofs, what is replaced, which model fits which chain</text>
+<path d="M40,226 H1160" stroke="#d0d7de" stroke-width="3" stroke-dasharray="4 10" stroke-linecap="round"/>
+<text x="40" y="268" font-size="20" font-weight="600" fill="#57606a" text-anchor="start">Never changes, named by its hash</text>
+<rect x="120" y="330" width="400" height="136" rx="14" fill="#f1ebff" stroke="#8250df" stroke-width="2.5"/>
+<text x="144" y="372" font-size="28" font-weight="700" fill="#5a32a3" text-anchor="start">Rule</text>
+<text x="144" y="406" font-size="20" font-weight="400" fill="#1f2328" text-anchor="start">“Only the owner can move tokens.”</text>
+<text x="144" y="434" font-size="20" font-weight="400" fill="#57606a" text-anchor="start">What an author asks of a contract</text>
+<rect x="720" y="330" width="440" height="136" rx="14" fill="#fff5d6" stroke="#bf8700" stroke-width="2.5"/>
+<text x="744" y="372" font-size="28" font-weight="700" fill="#7d4e00" text-anchor="start">Proof</text>
+<text x="744" y="406" font-size="20" font-weight="400" fill="#1f2328" text-anchor="start">“This contract does that.”</text>
+<text x="744" y="434" font-size="20" font-weight="400" fill="#57606a" text-anchor="start">Anybody can write one</text>
+<path d="M496,186 L496,322" fill="none" stroke="#57606a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M505.0,309.0 L496.0,322.0 L487.0,309.0" fill="none" stroke="#57606a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="514" y="270" font-size="20" font-weight="500" fill="#57606a" text-anchor="start">lists</text>
+<path d="M940,186 L940,322" fill="none" stroke="#57606a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M949.0,309.0 L940.0,322.0 L931.0,309.0" fill="none" stroke="#57606a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="958" y="270" font-size="20" font-weight="500" fill="#57606a" text-anchor="start">lists</text>
+<path d="M714,398 L528,398" fill="none" stroke="#57606a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M541.0,407.0 L528.0,398.0 L541.0,389.0" fill="none" stroke="#57606a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="621" y="382" font-size="20" font-weight="500" fill="#57606a" text-anchor="middle">is about</text>
+<rect x="120" y="600" width="400" height="136" rx="14" fill="#eaeef2" stroke="#6e7781" stroke-width="2.5"/>
+<text x="144" y="642" font-size="28" font-weight="700" fill="#32383f" text-anchor="start">Model</text>
+<text x="144" y="676" font-size="20" font-weight="400" fill="#1f2328" text-anchor="start">What the EVM does</text>
+<text x="144" y="704" font-size="20" font-weight="400" fill="#57606a" text-anchor="start">Definitions in Lean</text>
+<rect x="720" y="600" width="440" height="136" rx="14" fill="#eaeef2" stroke="#6e7781" stroke-width="2.5"/>
+<text x="744" y="642" font-size="28" font-weight="700" fill="#32383f" text-anchor="start">Library</text>
+<text x="744" y="676" font-size="20" font-weight="400" fill="#1f2328" text-anchor="start">Theorems about the model</text>
+<text x="744" y="704" font-size="20" font-weight="400" fill="#57606a" text-anchor="start">So that proofs stay small</text>
+<path d="M320,472 L320,592" fill="none" stroke="#57606a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M329.0,579.0 L320.0,592.0 L311.0,579.0" fill="none" stroke="#57606a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="340" y="540" font-size="20" font-weight="500" fill="#57606a" text-anchor="start">is written with</text>
+<path d="M860,472 L860,592" fill="none" stroke="#57606a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M869.0,579.0 L860.0,592.0 L851.0,579.0" fill="none" stroke="#57606a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="880" y="540" font-size="20" font-weight="500" fill="#57606a" text-anchor="start">uses</text>
+<path d="M714,668 L528,668" fill="none" stroke="#57606a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M541.0,677.0 L528.0,668.0 L541.0,659.0" fill="none" stroke="#57606a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="621" y="652" font-size="20" font-weight="500" fill="#57606a" text-anchor="middle">rests on</text>
+</svg>

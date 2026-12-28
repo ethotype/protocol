@@ -1,0 +1,74 @@
+import Ethotype
+
+/-! Asks the definition.
+
+- Without arguments each line of the input is `KIND TAB HEX`, and the answer is `yes` or `no`. A proof is unpacked. With `names`
+  comes a third field, the table of the rule in hex.
+- With `check FOLDER` each line is a JSON object with a `name` and a question: `contracts` in hex, `values` and `proofs`, as in
+  tests/questions.json. The folder has the blocks as files named by their CIDs, and what a stream unpacks to in `CID.unpacked`. The
+  answers follow the name. -/
+open Ethotype
+open Lean (Json)
+
+def unhex (s : String) : Option Bytes :=
+  let digit (c : Char) : Option Nat :=
+    if '0' ≤ c && c ≤ '9' then some (c.toNat - 48) else if 'a' ≤ c && c ≤ 'f' then some (c.toNat - 87) else none
+  let rec go : List Char → Bytes → Option Bytes
+    | [], all => some all.reverse
+    | a :: b :: rest, all => do go rest ((16 * (← digit a) + (← digit b)).toUInt8 :: all)
+    | _, _ => none
+  go s.toList []
+
+def form : List String → Option Bool
+  | [kind, block] => do
+    let block ← unhex block
+    match kind with
+    | "document" => return isDocument block
+    | "page" => return isPage block
+    | "rule" => return (readRule block).isSome
+    | "table" => return (readRuleTable block).isSome
+    | "model" => return (readModel block).isSome
+    | "library" => return (readLibrary block).isSome
+    | "proof" => return (readProof block).isSome
+    | "names" => return (readNames block).isSome
+    | _ => none
+  | ["names", block, table] => return fit (← unhex block) (← unhex table)
+  | _ => none
+
+/-- All files of a folder. The definition takes blocks from a function, and a function cannot read files. -/
+def files (folder : String) : IO Source := do
+  let mut all : Std.HashMap String ByteArray := {}
+  for file in ← System.FilePath.readDir folder do all := all.insert file.fileName (← IO.FS.readBinFile file.path)
+  return { find := fun id => (all[id]?).map (·.toList), unpack := fun b => all[cidText (cid raw b) ++ ".unpacked"]? }
+
+def question (source : Source) (lean : Env) (j : Json) : Except String String := do
+  let contracts ← (← j.getObjValAs? (List String) "contracts").mapM fun s => (unhex s).elim (throw "hex") pure
+  let values ← (← j.getObjValAs? (List (List String)) "values").mapM (·.mapM fun s => s.toNat?.elim (throw "value") pure)
+  let brought ← (← j.getObjValAs? (List Json) "proofs").mapM fun p => return {
+    rule := ← p.getObjValAs? String "rule", proof := ← p.getObjValAs? String "proof"
+    contracts := ← p.getObjValAs? (List Nat) "contracts", premises := ← p.getObjValAs? (List Nat) "premises" }
+  let said : Answer → String := fun | .pass => "PASS" | .fail => "FAIL" | .unknown => "UNKNOWN"
+  return match answers source lean contracts values brought with
+    | some all => " ".intercalate (all.map said)
+    | none => "refused"
+
+partial def eachLine (work : String → IO Unit) : IO Unit := do
+  let input ← IO.getStdin
+  let line ← input.getLine
+  unless line.isEmpty do
+    work (if line.endsWith "\n" then (line.dropEnd 1).toString else line)
+    eachLine work
+
+def main (args : List String) : IO UInt32 := do
+  if let ["check", folder] := args then
+    let source ← files folder
+    Lean.initSearchPath (← Lean.findSysroot)
+    let lean := (← Lean.importModules #[{ module := `Init }, { module := `Std }] {}).toKernelEnv
+    eachLine fun line => do
+      let j ← IO.ofExcept (Json.parse line)
+      IO.println s!"{← IO.ofExcept (j.getObjValAs? String "name")}\t{← IO.ofExcept (question source lean j)}"
+  else
+    eachLine fun line => match form (line.splitOn "\t") with
+      | some yes => IO.println (if yes then "yes" else "no")
+      | none => throw <| IO.userError "Expected KIND TAB HEX"
+  return 0
