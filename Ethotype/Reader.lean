@@ -39,9 +39,23 @@ try, is its own choice. A proof that fails does not end the search. -/
 def Question.verdict (q : Question) (own : Tools) (all : List Delivery) : Answer :=
   (all.findSome? (q.attempt own)).getD .unknown
 
+/-- Whether the lists let a verdict about a contract at an address count. Each list that knows the model on this chain has to
+agree. If the model says more than `Init` and `Std`, at least one has to know it. -/
+def isPlaced (lists : List (List Entry)) (hasParts : Bool) (chain model : String) (time : Nat) (fork : Option String) : Bool :=
+  isDescribed lists chain model time fork || !hasParts &&
+    lists.all fun rows => !rows.any fun row => textOf row "chain" = some chain && textOf row "model" = some model
+
+private def place (start : Nat) (model : Option String) : Entry :=
+  [("chain", .text "eip155:1"), ("from", .number start)] ++ (model.map fun m => ("model", .text m)).toList
+#guard isPlaced [[], []] false "eip155:1" "model" 5 none
+#guard !isPlaced [[], []] true "eip155:1" "model" 5 none
+#guard isPlaced [[place 0 (some "model")], []] false "eip155:1" "model" 5 none
+#guard !isPlaced [[place 0 (some "model"), place 3 none], []] false "eip155:1" "model" 5 none
+#guard isPlaced [[place 0 (some "another")], []] false "eip155:1" "model" 5 none
+
 /-- What speaks for or against a verdict: the documents of the name that the rule was taken from and of ethotype.eth, as the
 records of these names say. A rule that was named by its CID alone has no author here, and a document that was never read is
-none. A place on a chain counts for a contract at an address, and for a model that says more than `Init` and `Std`. -/
+none. `hasParts` says whether the model says more than `Init` and `Std`, and `chain` is there for a contract at an address. -/
 structure Notices where
   author : Option Bytes
   common : Option Bytes
@@ -54,8 +68,8 @@ structure Notices where
 def Notices.allow (n : Notices) (rule : String) : Bool :=
   let rows (document : Option Bytes) (key : String) := (document.map (rowsIn · key)).getD []
   standing (rows n.author "replaced") (rows n.common "replaced") rule n.model n.programs != .wrong &&
-    (!n.hasParts || n.chain.all fun (chain, time, fork) =>
-      isDescribed [rows n.author "places", rows n.common "places"] chain n.model time fork)
+    n.chain.all fun (chain, time, fork) =>
+      isPlaced [rows n.author "places", rows n.common "places"] n.hasParts chain n.model time fork
 
 /-- What the reader says. -/
 def Question.read (q : Question) (own : Tools) (all : List Delivery) (n : Notices) : Answer :=
@@ -304,7 +318,7 @@ theorem one_good_delivery_is_enough (q : Question) (own : Tools) (all : List Del
     obtain ⟨_, _, ha⟩ := List.exists_of_findSome?_eq_some found
     exact (attempt_is_proved ha).1
 
-/-- A reader does not try without end. It takes the first ones of each source, and each source has its own number. -/
+/-- A reader does not try without end. One try is a proof with all that show its premises. It takes the first ones of each source, and each source has its own number. -/
 def firstOfEach (most : Nat) (sources : List (List Delivery)) : List Delivery := sources.flatMap (·.take most)
 
 /-- **One good source is enough.** If a good proof is among the first ones that the reader takes from a source, no other source

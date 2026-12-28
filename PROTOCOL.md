@@ -49,7 +49,7 @@ A question starts with a rule, named by its CID or as `example.eth/rule-name`, a
 
 A reader loads whole lists and searches them itself, so a list tells nobody what it asks about. Whoever delivers the block of a proof sees which one it is, unless the proof came with the document.
 
-**Junk does not end the search.** A reader goes on after a proof that Lean does not accept, and after one that says nothing about these values. It may stop after a number of proofs, at least four. It counts them for each source alone, so nobody can use up the tries of somebody else.
+**Junk does not end the search.** A reader goes on after a proof that Lean does not accept, and after one that says nothing about these values. It may stop after a number of tries, at least four. It counts them for each source alone, so nobody can use up the tries of somebody else. A proof together with those that show its premises is one try, and a reader first takes the ones of the same source. In a document its own rows come first, then its pages in the order of `older`.
 
 **From the chain to new publishers.** A resolver of ENS logs each change of a text record. The hash of the key `eth.ethotype` is `0x87ef8a99d159d868c9cba060bec7dde91443534383c6b69a5dbc5344f257f57d`, so one query finds all candidates. Such an entry is only a hint. The record that the name has now is what counts.
 
@@ -79,7 +79,7 @@ A proof stays true for ever. What changes is whether it still answers what the u
 | Which model describes a chain now | Both. Each one that knows the model has to agree, and at least one has to know it. |
 
 - `replaced` with the kind `outdated`: the verdict counts, and the user hears of the new one. With any other kind, also with one that the reader does not know, the answer is UNKNOWN.
-- `places`: the row of the latest fork that has begun has to name the model of the rule. A fork that nobody has described yet gives UNKNOWN. This is about contracts at an address, and about rules that use a model of the chain. A rule about nothing but the bytes needs no place.
+- `places`: the row of the latest fork that has begun has to name the model of the rule. A fork that nobody has described yet gives UNKNOWN. This is about contracts at an address. A rule about nothing but the bytes needs no place, but if a list has one for its model, that counts.
 - A reader asks for each list again after a day at the latest. If it cannot be read, the last one that the reader has seen keeps counting, and the reader says so if that one is old. If it has never seen one, it says that a notice can go unseen.
 
 No list of an indexer counts here.
@@ -121,7 +121,7 @@ These sentences are [proved in Lean](Ethotype/Reader.lean) for every reader that
 | --- | --- |
 | Without a proof that Lean accepts for this rule and this contract, there is no PASS and no FAIL. | `no_verdict_without_a_proof` |
 | The same proofs never give two different verdicts, wherever their blocks come from. | `who_delivers_makes_no_difference` |
-| If a good proof is among the first that a reader takes from one source, no other source can prevent the verdict. | `one_good_source_is_enough` |
+| If a good proof is among the first tries that a reader takes from one source, no other source can prevent the verdict. | `one_good_source_is_enough` |
 | Lists can hold a verdict back and never turn it into another one. | `a_list_never_turns_a_verdict` |
 | If nobody answers, the answer is UNKNOWN. | `silence_is_unknown` |
 
