@@ -29,9 +29,9 @@ The value is exactly this: no path, no IPNS name, no gateway, and one record onl
 **The next document** starts from the one that the name has now:
 
 - It keeps all keys that the publisher's program does not know.
-- It keeps the rows in `replaced`. Without them, a verdict that no longer counts would count again.
-- If a name of a rule leads to another rule than before, `replaced` gets a row from the old one to the new one.
-- If the present document cannot be read, nothing is published.
+- It keeps the rows in `replaced`, unless the publisher takes one back. Without them, a verdict that no longer counts would count again.
+- If a name leads to another rule than before and the old rule has no other name, `replaced` gets a row from the old one to the new one.
+- If the present document cannot be read, the program stops. Only the publisher can decide to begin anew.
 
 **Without a name.** A developer sends an indexer a document that has the proofs in `blocks`. See [below](#what-an-indexer-answers).
 
@@ -47,9 +47,9 @@ A question starts with a rule, named by its CID or as `example.eth/rule-name`, a
 2. other documents that the reader knows,
 3. the indexers.
 
-A reader loads whole lists and searches them itself. So no publisher and no indexer learns what it asks about.
+A reader loads whole lists and searches them itself, so a list tells nobody what it asks about. Whoever delivers the block of a proof sees which one it is, unless the proof came with the document.
 
-A proof that Lean does not accept, or that says nothing about these values, does not end the search.
+**Junk does not end the search.** A reader goes on after a proof that Lean does not accept, and after one that says nothing about these values. It may stop after a number of proofs, at least four. It counts them for each source alone, so nobody can use up the tries of somebody else.
 
 **From the chain to new publishers.** A resolver of ENS logs each change of a text record. The hash of the key `eth.ethotype` is `0x87ef8a99d159d868c9cba060bec7dde91443534383c6b69a5dbc5344f257f57d`, so one query finds all candidates. Such an entry is only a hint. The record that the name has now is what counts.
 
@@ -59,7 +59,7 @@ A block can come from anywhere: from IPFS, a gateway, an indexer, a folder, or f
 
 ## 4. Check
 
-The reader settles the question before it reads anything that a stranger has written for the proof: the rule from its CID, the model from the rule, the code from the chain. From these it writes the [sentence to prove](Ethotype/Statement.lean) itself. Then the kernel of Lean [compares the proof with it](Ethotype/Check.lean).
+The reader settles the question before it reads anything that a stranger has written for the proof: the rule from its CID, the model from the rule, the code from the chain or from a file. From these it writes the [sentence to prove](Ethotype/Statement.lean) itself. Then the kernel of Lean [compares the proof with it](Ethotype/Check.lean).
 
 | Answer | Meaning |
 | --- | --- |
@@ -69,7 +69,7 @@ The reader settles the question before it reads anything that a stranger has wri
 
 ## 5. Stay current
 
-A proof stays true for ever. What changes is whether it still answers what the user wants to know. Before a verdict counts, the reader looks at [two lists](Ethotype/Standing.lean) in two documents: that of the name that the rule came from, and that of `ethotype.eth`. A user can choose other names in their place.
+A proof stays true for ever. What changes is whether it still answers what the user wants to know. Before a verdict counts, the reader looks at [two lists](Ethotype/Standing.lean) in two documents: that of the name that the rule came from, and that of `ethotype.eth`. A rule that was named by its CID alone has only the second one. A user can choose other names in their place.
 
 | About | Whose word counts |
 | --- | --- |
@@ -79,8 +79,8 @@ A proof stays true for ever. What changes is whether it still answers what the u
 | Which model describes a chain now | Both. Each one that knows the model has to agree, and at least one has to know it. |
 
 - `replaced` with the kind `outdated`: the verdict counts, and the user hears of the new one. With any other kind, also with one that the reader does not know, the answer is UNKNOWN.
-- `places`: the row of the latest fork that has begun has to name the model of the rule. A fork that nobody has described yet gives UNKNOWN.
-- If a list cannot be read, the last one that the reader has seen keeps counting. The reader says so if it is an old one.
+- `places`: the row of the latest fork that has begun has to name the model of the rule. A fork that nobody has described yet gives UNKNOWN. This is about contracts at an address, and about rules that use a model of the chain. A rule about nothing but the bytes needs no place.
+- A reader asks for each list again after a day at the latest. If it cannot be read, the last one that the reader has seen keeps counting, and the reader says so if that one is old. If it has never seen one, it says that a notice can go unseen.
 
 No list of an indexer counts here.
 
@@ -111,7 +111,7 @@ One name has a task that no other one has. Its document says
 - which model describes which chain from when on, in `places`,
 - which model, which version of Lean and which checker is wrong, in `replaced`.
 
-It publishes no rules. Whoever holds the name can turn a verdict into UNKNOWN for all who have not chosen other names, and can take that back. Nobody can make a PASS with it.
+It publishes no rules. Whoever holds the name can hold back verdicts for all who have not chosen other names, and can take that back. With a wrong row in `places` they can let a verdict count for a fork that its model does not describe. They cannot make a verdict: that takes a proof that Lean accepts.
 
 ## What is promised
 
@@ -121,8 +121,8 @@ These sentences are [proved in Lean](Ethotype/Reader.lean) for every reader that
 | --- | --- |
 | Without a proof that Lean accepts for this rule and this contract, there is no PASS and no FAIL. | `no_verdict_without_a_proof` |
 | The same proofs never give two different verdicts, wherever their blocks come from. | `who_delivers_makes_no_difference` |
-| If one source has a good proof, no other one can prevent the verdict. | `one_good_source_is_enough` |
+| If a good proof is among the first that a reader takes from one source, no other source can prevent the verdict. | `one_good_source_is_enough` |
 | Lists can hold a verdict back and never turn it into another one. | `a_list_never_turns_a_verdict` |
 | If nobody answers, the answer is UNKNOWN. | `silence_is_unknown` |
 
-They rest on the kernel of Lean, and on SHA-256: nobody has two blocks with one CID.
+They rest on the kernel of Lean, on SHA-256, so that nobody has two blocks with one CID, and on the service that says which code is at an address.

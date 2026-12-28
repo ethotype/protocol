@@ -35,24 +35,27 @@ def Question.attempt (q : Question) (own : Tools) (d : Delivery) : Option Answer
   | _ => none
 
 /-- The first verdict that comes out of a delivery, or UNKNOWN. In which order a reader asks, and how it finds the proofs to
-try, is its own choice. -/
+try, is its own choice. A proof that fails does not end the search. -/
 def Question.verdict (q : Question) (own : Tools) (all : List Delivery) : Answer :=
   (all.findSome? (q.attempt own)).getD .unknown
 
-/-- What speaks for or against a verdict: the documents of the domain that the rule was taken from and of ethotype.eth, as the
-records of these names say, and the chain, if the contract is on one. -/
+/-- What speaks for or against a verdict: the documents of the name that the rule was taken from and of ethotype.eth, as the
+records of these names say. A rule that was named by its CID alone has no author here, and a document that was never read is
+none. A place on a chain counts for a contract at an address, and for a model that says more than `Init` and `Std`. -/
 structure Notices where
-  author : Bytes
-  common : Bytes
+  author : Option Bytes
+  common : Option Bytes
   model : String
+  hasParts : Bool
   programs : List String
   chain : Option (String × Nat × Option String)
 
 /-- Whether a verdict counts now. -/
 def Notices.allow (n : Notices) (rule : String) : Bool :=
-  standing (rowsIn n.author "replaced") (rowsIn n.common "replaced") rule n.model n.programs != .wrong &&
-    n.chain.all fun (chain, time, fork) =>
-      isDescribed [rowsIn n.author "places", rowsIn n.common "places"] chain n.model time fork
+  let rows (document : Option Bytes) (key : String) := (document.map (rowsIn · key)).getD []
+  standing (rows n.author "replaced") (rows n.common "replaced") rule n.model n.programs != .wrong &&
+    (!n.hasParts || n.chain.all fun (chain, time, fork) =>
+      isDescribed [rows n.author "places", rows n.common "places"] chain n.model time fork)
 
 /-- What the reader says. -/
 def Question.read (q : Question) (own : Tools) (all : List Delivery) (n : Notices) : Answer :=
@@ -292,8 +295,7 @@ theorem no_verdict_without_a_proof (q : Question) (own : Tools) (all : List Deli
       exact ⟨d, hd, (attempt_is_proved ha).2⟩
   · rename_i no; simp [no] at h
 
-/-- **One good source is enough.** If one delivery gives a verdict, no other one can prevent that there is a verdict. -/
-theorem one_good_source_is_enough (q : Question) (own : Tools) (all : List Delivery) (d : Delivery) (there : d ∈ all)
+theorem one_good_delivery_is_enough (q : Question) (own : Tools) (all : List Delivery) (d : Delivery) (there : d ∈ all)
     (good : (q.attempt own d).isSome) : q.verdict own all ≠ .unknown := by
   unfold Question.verdict
   cases found : all.findSome? (q.attempt own) with
@@ -301,6 +303,16 @@ theorem one_good_source_is_enough (q : Question) (own : Tools) (all : List Deliv
   | some a =>
     obtain ⟨_, _, ha⟩ := List.exists_of_findSome?_eq_some found
     exact (attempt_is_proved ha).1
+
+/-- A reader does not try without end. It takes the first ones of each source, and each source has its own number. -/
+def firstOfEach (most : Nat) (sources : List (List Delivery)) : List Delivery := sources.flatMap (·.take most)
+
+/-- **One good source is enough.** If a good proof is among the first ones that the reader takes from a source, no other source
+can prevent that there is a verdict, whatever it delivers and however much. -/
+theorem one_good_source_is_enough (q : Question) (own : Tools) (most : Nat) (sources : List (List Delivery))
+    (source : List Delivery) (asked : source ∈ sources) (d : Delivery) (first : d ∈ source.take most)
+    (good : (q.attempt own d).isSome) : q.verdict own (firstOfEach most sources) ≠ .unknown :=
+  one_good_delivery_is_enough q own _ d (List.mem_flatMap.mpr ⟨source, asked, first⟩) good
 
 /-- **Who delivers makes no difference.** The same proofs on the same question never get two different verdicts, wherever
 their blocks came from. -/
