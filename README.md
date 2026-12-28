@@ -1,6 +1,13 @@
-# The Ethotype format
+# The Ethotype protocol
 
-What rules, proofs and models look like when [Ethotype](https://www.npmjs.com/package/ethotype) publishes them on IPFS. The definition is a program in [Lean](https://lean-lang.org): give it any bytes, and it says whether they are in order. Give it a question with its proofs, and it says PASS, FAIL or UNKNOWN.
+A platform says what it expects of a contract. A developer proves it. You check the proof yourself, whoever delivers it.
+
+![The platform publishes a rule and names its document in ENS or DNS. The developer publishes a proof or sends it to an indexer. The reader finds both, fetches the blocks, takes the code from the chain and lets Lean check the proof.](diagrams/protocol.svg)
+
+- **[How the participants work together](PROTOCOL.md)**: publish, find, fetch, check and stay current, and what an indexer answers.
+- **The formats**, on this page: what rules, proofs, models and documents look like.
+
+The formats and the reader are defined by a program in [Lean](https://lean-lang.org). Give it any bytes, and it says whether they are in order. Give it a question with its proofs, and it says PASS, FAIL or UNKNOWN. It also proves what the protocol promises: [no source, no gateway and no indexer can cause a PASS without a proof](PROTOCOL.md#what-is-promised).
 
 ```sh
 lake build
@@ -8,10 +15,10 @@ lake env python3 tests/run.py
 ```
 
 ```
-224 documents, 83 questions, 13 names, 0 different
+228 documents, 83 questions, 13 names, 0 different
 ```
 
-## How it fits together
+## How the formats fit together
 
 ![A domain names one document. The document lists rules and proofs. A proof is about one rule and one contract. A rule is written with a model, and a proof can use a library that rests on the same model.](diagrams/overview.svg)
 
@@ -69,11 +76,12 @@ The first line has the CID of the rule, and the size and the SHA-256 of the cont
 | A proof | `ethotype-proof-v1` | [Proof.lean](Ethotype/Proof.lean) |
 | Names for the parts of a rule | `ethotype-names-v1` | [Labels.lean](Ethotype/Labels.lean) |
 
-Three files say what it all means:
+Four files say what it all means:
 
 - [Statement.lean](Ethotype/Statement.lean): the sentence that a proof has to prove.
 - [Check.lean](Ethotype/Check.lean): from a question and its proofs to an answer.
 - [Standing.lean](Ethotype/Standing.lean): what a verdict is worth after a rule was replaced or a chain had a fork.
+- [Reader.lean](Ethotype/Reader.lean): what a reader says after all that was delivered, and the promises.
 
 [Facts.lean](Ethotype/Facts.lean) has what is proved about the format itself. For example, a key that a reader does not know never changes whether a document is in order, so a later version can add keys.
 
@@ -91,9 +99,4 @@ printf 'document\ta166666f726d6174746574686f747970652d646f63756d656e742d7631' | 
 yes
 ```
 
-## Where a document is
-
-| Name | Record | Value |
-| --- | --- | --- |
-| `example.eth` | ENS text record `eth.ethotype` | `ipfs://DOCUMENT` |
-| `example.org` | DNS TXT record `_dnslink.etho.example.org` | `dnslink=/ipfs/DOCUMENT` |
+If you run an indexer, [tests/indexer.py](tests/indexer.py) asks it for everything that the protocol wants.

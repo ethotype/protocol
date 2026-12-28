@@ -48,9 +48,16 @@ def question (source : Source) (lean : Env) (j : Json) : Except String String :=
     rule := ← p.getObjValAs? String "rule", proof := ← p.getObjValAs? String "proof"
     contracts := ← p.getObjValAs? (List Nat) "contracts", premises := ← p.getObjValAs? (List Nat) "premises" }
   let said : Answer → String := fun | .pass => "PASS" | .fail => "FAIL" | .unknown => "UNKNOWN"
-  return match answers source lean contracts values brought with
-    | some all => " ".intercalate (all.map said)
-    | none => "refused"
+  let all := answers source lean contracts values brought
+  -- A reader comes to the same, also if others before the good source deliver nothing, the wrong blocks or no proofs
+  let from' (find : String → Option Bytes) (brought : List Brings) : Delivery := { find, brought }
+  let wrong id := (source.find id).map fun b => b.map (· ^^^ 1)
+  let sources := [from' (fun _ => none) brought, from' wrong brought, from' source.find [], from' source.find brought]
+  let rule := (brought.getLast?.map (·.rule)).getD ""
+  for (row, i) in values.zipIdx do
+    let verdict := Question.verdict { rule, contracts, values := row } { unpack := source.unpack, lean } sources
+    unless verdict == (all.bind (·[i]?)).getD .unknown do throw s!"The reader says {said verdict} about row {i}"
+  return (all.map fun all => " ".intercalate (all.map said)).getD "refused"
 
 partial def eachLine (work : String → IO Unit) : IO Unit := do
   let input ← IO.getStdin

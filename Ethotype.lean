@@ -9,4 +9,5 @@ import Ethotype.Statement
 import Ethotype.Labels
 import Ethotype.Text
 import Ethotype.Check
+import Ethotype.Reader
 import Ethotype.Facts
