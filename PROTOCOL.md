@@ -67,7 +67,7 @@ The reader settles the question before it reads anything that a stranger has wri
 | FAIL | It is proved that it does not |
 | UNKNOWN | Everything else |
 
-**Only the model reads code.** A model with parts describes a machine. A rule on it compares code and hands it to names of its model. If it uses a name that Lean itself has for bytes, such as `ByteArray.size`, it is no rule on that model, and the answer is UNKNOWN. So a rule cannot take the code apart beside its model. The types that a rule brings are read like its term, and a field out of a structure counts as the constructor of that structure. A rule on a model without parts has no machine behind it and reads the bytes itself. This is `Rule.isSealed` in [Check.lean](Ethotype/Check.lean).
+**Only the model reads code.** A model with parts describes a machine. A rule on it compares code and hands it to names of its model. If it uses a name that Lean itself has for bytes, such as `ByteArray.size`, it is no rule on that model, and the answer is UNKNOWN. These are the names with bytes anywhere in their type, also under another name for the type. So a rule cannot take the code apart beside its model. The types that a rule brings are read like its term, and a field out of a structure counts as the constructor of that structure. A rule on a model without parts has no machine behind it and reads the bytes itself. This is `Rule.isSealed` in [Check.lean](Ethotype/Check.lean).
 
 The names of the model are not asked, and one of them can hand out single bytes. So whoever shows a rule shows the names of its model through which it handles code. They are `Rule.hands` in the same file.
 

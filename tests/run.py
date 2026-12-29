@@ -71,6 +71,12 @@ with tempfile.TemporaryDirectory() as folder:
     for r, answer in zip(seals["rules"], ask([r["rule"] for r in seals["rules"]], "seal", folder)):
         compare("seal", r["what"], "no rule" if r["opens"] is None else some(r["opens"]) + "\t" + some(r["hands"]), answer)
 
-print(f"{len(documents)} documents, {len(questions)} questions, {len(names)} names, {len(seals['rules'])} seals, {len(bad)} different")
+# The names of Init and Std that a rule on a model with parts cannot use, for the version of Lean in Model.lean
+closed = (here / "bytes.txt").read_text().splitlines()
+done = subprocess.run([program, "bytes"], capture_output=True, text=True)
+if done.returncode or done.stdout.splitlines() != closed:
+    bad.append(f"bytes: the definition closes {len(done.stdout.splitlines())} names, and the file has {len(closed)}")
+
+print(f"{len(documents)} documents, {len(questions)} questions, {len(names)} names, {len(seals['rules'])} seals, {len(closed)} closed names, {len(bad)} different")
 print(*bad, sep="\n", end="")
 sys.exit(bool(bad))

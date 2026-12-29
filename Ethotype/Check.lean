@@ -101,12 +101,6 @@ def Rule.isStatement (r : Rule) (model : Env) : Bool := Option.isSome do
 On a model with parts, only names of the model read code. A rule there compares code and hands it to names of its model. It
 uses none of the names that Lean itself has for bytes, so it cannot take the code apart beside the model. -/
 
-/-- Whether a name of `Init` or `Std` has `ByteArray` anywhere in its type. Such a name can take bytes apart, or make code
-out of other data. `ByteArray` itself is only the type. `Eq` has no `ByteArray` in its type, so to compare stays free, and
-an instance for `ByteArray` has it, so `==` and `if code = x` do not. -/
-def handlesBytes (lean : Env) (name : Name) : Bool :=
-  name != `ByteArray && (lean.find? name).any fun it => (it.type.find? (·.isConstOf `ByteArray)).isSome
-
 /-- Whether a type ends in a sort after its arrows. A definition with such a type makes a type. -/
 def makesType : Expr → Bool
   | .forallE _ _ body _ => makesType body
@@ -123,6 +117,12 @@ partial def isBytes (env : Env) (name : Name) : Bool :=
 /-- Whether bytes are anywhere in the type of a name, under whatever name. -/
 def hasBytes (env : Env) (name : Name) : Bool :=
   (env.find? name).any fun it => it.type.getUsedConstants.any (isBytes env)
+
+/-- Whether a name of `Init` or `Std` has bytes anywhere in its type. Such a name can take bytes apart, or make code out of
+other data. `ByteArray` itself is only the type. `Eq` has no bytes in its type, so to compare stays free, and an instance
+for `ByteArray` has them, so `==` and `if code = x` do not. Bytes under another name count too, so this does not rest on
+what one version of Lean happens to define. -/
+def handlesBytes (lean : Env) (name : Name) : Bool := name != `ByteArray && hasBytes lean name
 
 /-- The names that a row uses. A field out of a structure is a use of its constructor: `String` is a structure over a
 `ByteArray`, and a field of it gives the bytes without any name. -/
