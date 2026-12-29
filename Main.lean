@@ -56,7 +56,9 @@ def question (source : Source) (lean : Env) (j : Json) : Except String String :=
   let rule := (brought.getLast?.map (·.rule)).getD ""
   for (row, i) in values.zipIdx do
     let verdict := Question.verdict { rule, contracts, values := row } { unpack := source.unpack, lean } sources
-    unless verdict == (all.bind (·[i]?)).getD .unknown do throw s!"The reader says {said verdict} about row {i}"
+    -- A reader asks about one row. Where the rows together are refused, for example more than 100 of them, each row counts by itself
+    let alone := match answers source lean contracts [row] brought with | some [a] => a | _ => .unknown
+    unless verdict == (all.elim alone (·[i]?.getD .unknown)) do throw s!"The reader says {said verdict} about row {i}"
   return (all.map fun all => " ".intercalate (all.map said)).getD "refused"
 
 partial def eachLine (work : String → IO Unit) : IO Unit := do
