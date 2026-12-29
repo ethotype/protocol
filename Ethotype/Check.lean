@@ -135,13 +135,15 @@ def fieldName? (env : Env) (type : Name) (i : Nat) : Option Name := do
   argument (← env.find? (← t.ctors.head?)).type (t.numParams + i)
 
 /-- The names of the model through which a rule handles code: those that it uses and that have `ByteArray` in their type.
-A field counts by its own name. Whoever shows a rule shows these, because no reader can tell from a type what such a name
-does with the bytes. -/
+A field counts by its own name, so a field that is no code is not listed. If the model has no name for it, the field counts
+as the constructor. Whoever shows a rule shows these, because no reader can tell from a type what such a name does with the
+bytes. -/
 def Rule.hands (r : Rule) (lean model : Env) : List Name :=
   let used := r.table.toList.flatMap fun
     | .const name _ => [leanName name]
-    | .field name i _ => ((fieldName? model (leanName name) i).filter (model.find? · |>.isSome)).toList
-        ++ Row.uses model (.field name i 0)
+    | .field name i _ => match (fieldName? model (leanName name) i).filter (model.find? · |>.isSome) with
+      | some field => [field]
+      | none => Row.uses model (.field name i 0)
     | _ => []
   used.eraseDups.filter fun name => (lean.find? name).isNone && name != `ByteArray &&
     (model.find? name).any fun it => (it.type.find? (·.isConstOf `ByteArray)).isSome
