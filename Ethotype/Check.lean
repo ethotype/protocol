@@ -107,6 +107,23 @@ an instance for `ByteArray` has it, so `==` and `if code = x` do not. -/
 def handlesBytes (lean : Env) (name : Name) : Bool :=
   name != `ByteArray && (lean.find? name).any fun it => (it.type.find? (·.isConstOf `ByteArray)).isSome
 
+/-- Whether a type ends in a sort after its arrows. A definition with such a type makes a type. -/
+def makesType : Expr → Bool
+  | .forallE _ _ body _ => makesType body
+  | .sort _ => true
+  | _ => false
+
+/-- Whether a name stands for bytes: `ByteArray`, or a definition that makes a type out of it, such as
+`abbrev Code := ByteArray`, or out of such a definition, and so on. -/
+partial def isBytes (env : Env) (name : Name) : Bool :=
+  name == `ByteArray || match env.find? name with
+    | some (.defnInfo d) => makesType d.type && d.value.getUsedConstants.any (isBytes env)
+    | _ => false
+
+/-- Whether bytes are anywhere in the type of a name, under whatever name. -/
+def hasBytes (env : Env) (name : Name) : Bool :=
+  (env.find? name).any fun it => it.type.getUsedConstants.any (isBytes env)
+
 /-- The names that a row uses. A field out of a structure is a use of its constructor: `String` is a structure over a
 `ByteArray`, and a field of it gives the bytes without any name. -/
 def Row.uses (env : Env) : Row → List Name
@@ -134,8 +151,8 @@ def fieldName? (env : Env) (type : Name) (i : Nat) : Option Name := do
     | _, _ => none
   argument (← env.find? (← t.ctors.head?)).type (t.numParams + i)
 
-/-- The names of the model through which a rule handles code: those that it uses and that have `ByteArray` in their type.
-A field counts by its own name, so a field that is no code is not listed. If the model has no name for it, the field counts
+/-- The names of the model through which a rule handles code: those that it uses and that have bytes in their type, also
+where the model has a name of its own for `ByteArray`. A field counts by its own name, so a field that is no code is not listed. If the model has no name for it, the field counts
 as the constructor. Whoever shows a rule shows these, because no reader can tell from a type what such a name does with the
 bytes. -/
 def Rule.hands (r : Rule) (lean model : Env) : List Name :=
@@ -145,8 +162,7 @@ def Rule.hands (r : Rule) (lean model : Env) : List Name :=
       | some field => [field]
       | none => Row.uses model (.field name i 0)
     | _ => []
-  used.eraseDups.filter fun name => (lean.find? name).isNone && name != `ByteArray &&
-    (model.find? name).any fun it => (it.type.find? (·.isConstOf `ByteArray)).isSome
+  used.eraseDups.filter fun name => (lean.find? name).isNone && hasBytes model name
 
 /-- Whether the kernel accepts a proof. `env` is the model with the libraries that the proof names. -/
 def Step.isProof (s : Step) (env : Env) (contract : Bytes) (premises : List Rule) : Bool := Option.isSome do
