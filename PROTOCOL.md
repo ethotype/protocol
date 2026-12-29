@@ -67,6 +67,10 @@ The reader settles the question before it reads anything that a stranger has wri
 | FAIL | It is proved that it does not |
 | UNKNOWN | Everything else |
 
+**Only the model reads code.** A model with parts describes a machine. A rule on it compares code and hands it to names of its model. If it uses a name that Lean itself has for bytes, such as `ByteArray.size`, it is no rule on that model, and the answer is UNKNOWN. So a rule cannot take the code apart beside its model. The types that a rule brings are read like its term, and a field out of a structure counts as the constructor of that structure. A rule on a model without parts has no machine behind it and reads the bytes itself. This is `Rule.isSealed` in [Check.lean](Ethotype/Check.lean).
+
+The names of the model are not asked, and one of them can hand out single bytes. So whoever shows a rule shows the names of its model through which it handles code. They are `Rule.hands` in the same file.
+
 ## 5. Stay current
 
 A proof stays true for ever. What changes is whether it still answers what the user wants to know. Before a verdict counts, the reader looks at [two lists](Ethotype/Standing.lean) in two documents: that of the name that the rule came from, and that of `ethotype.eth`. A rule that was named by its CID alone has only the second one. A user can choose other names in their place.
@@ -98,7 +102,7 @@ A model has no name of its own, only its CID. A publisher can describe it in `mo
 - **Gaps add up.** Each gap that any document states is shown, with the name of who said it. A `summary` is the word of one publisher and is shown as that.
 - **Whoever shows them chooses whom to listen to**, because anybody can write a false warning about the model of others.
 - **A description never changes a verdict.** What counts for a verdict is in [section 5](#5-stay-current).
-- **A model without parts** describes no machine: a rule on it reads the code alone. Every reader calls it `code-alone`, and a document can add its own words.
+- **A model without parts** describes no machine: a rule on it has nothing but the code and reads its bytes itself. Every reader calls it `code-alone`, and a document can add its own words.
 
 ## What an indexer answers
 
@@ -136,6 +140,7 @@ These sentences are [proved in Lean](Ethotype/Reader.lean) for every reader that
 | Promise | Theorem |
 | --- | --- |
 | Without a proof that Lean accepts for this rule and this contract, there is no PASS and no FAIL. | `no_verdict_without_a_proof` |
+| A PASS or FAIL about a rule on a model with parts means that no rule behind it uses a name that Lean itself has for bytes. | `only_the_model_reads_code` |
 | The same proofs never give two different verdicts, wherever their blocks come from. | `who_delivers_makes_no_difference` |
 | If a good proof is among the first tries that a reader takes from one source, no other source can prevent the verdict. | `one_good_source_is_enough` |
 | Lists can hold a verdict back and never turn it into another one. | `a_list_never_turns_a_verdict` |

@@ -154,7 +154,8 @@ theorem delivery_makes_no_difference (lean : Env) (contracts : List Bytes) (valu
     Agree (answers ⟨f, unpack⟩ lean contracts values brought) (answers ⟨g, unpack⟩ lean contracts values brought) := by
   unfold answers
   refine .bind (.mapM (fun b => ?_) _) fun steps => .bind (.refl _) fun _ => .bind (.refl _) fun last =>
-    .bind (.refl _) fun _ => .bind (same_model one unpack _ _) fun model => .bind (.mapM (fun l => ?_) _) fun _ => .refl _
+    .bind (.refl _) fun _ => .bind (same_model one unpack _ _) fun model => .bind (same_block one unpack dag _) fun _ =>
+    .bind (.mapM (fun l => ?_) _) fun _ => .refl _
   · exact .bind (same_block one unpack _ _) fun _ => .bind (.refl _) fun _ => .bind (same_block one unpack _ _) fun _ =>
       .bind (.refl _) fun _ => .bind (same_block one unpack _ _) fun _ => .refl _
   · exact .bind (.refl _) fun _ => .bind (same_library one unpack _ _ _) fun _ => .refl _
@@ -210,6 +211,8 @@ structure Proved (source : Source) (lean : Env) (rule : String) (contracts : Lis
   isTheModel : source.model lean (cidText last.rule.model) = some model
   fits : fitTogether contracts steps = true
   means : ∀ step ∈ steps, step.rule.isStatement model = true
+  sealed : ∀ block, source.block dag (cidText last.rule.model) = some block → isBare block = false →
+    ∀ step ∈ steps, step.rule.isSealed lean = true
   holds : ∀ step ∈ steps, ∃ env premises place contract,
     (env = model ∨ ∃ library under, source.library (cidText last.rule.model, model) libraries library = some (env, under)) ∧
     step.premises.mapM (fun i => steps[i]?.map (·.rule)) = some premises ∧
@@ -233,7 +236,7 @@ theorem answers_are_proved {source : Source} {lean : Env} {contracts : List Byte
       ∃ env contract, contracts.head? = some contract ∧ all = values.map (last.answer env contract) := by
   unfold answers at h
   simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at h
-  obtain ⟨steps, read, _, fits, last, isLast, _, _, model, isModel, loaded, load, _, _, _, loop, env, _, contract, isContract, said⟩ := h
+  obtain ⟨steps, read, _, fits, last, isLast, _, _, model, isModel, block, isBlock, loaded, load, _, _, _, loop, env, _, contract, isContract, said⟩ := h
   have fits : fitTogether contracts steps = true := (Bool.and_eq_true _ _ ▸ of_guard fits).2
   obtain ⟨b, isB, readB⟩ := getLast_of_mapM read isLast
   have isTheRule : cidText last.rule.id = b.rule := by
@@ -250,12 +253,19 @@ theorem answers_are_proved {source : Source} {lean : Env} {contracts : List Byte
   have each := of_forIn (fun step r hr => by
     simp only [Option.bind_eq_some_iff, Option.pure_def, Option.some.injEq] at hr
     obtain ⟨_, _, _, _, _, _, _, _, _, _, rfl⟩ := hr; rfl) (Option.isSome_iff_exists.mpr ⟨_, loop⟩)
-  refine ⟨b, steps, last, model, isB, ⟨isLast, isTheRule, isModel, fits, ?_, ?_⟩, env, contract, isContract, ?_⟩
+  refine ⟨b, steps, last, model, isB, ⟨isLast, isTheRule, isModel, fits, ?_, ?_, ?_⟩, env, contract, isContract, ?_⟩
   · intro step hs
     have := each step hs
     simp only [Option.bind_eq_some_iff] at this
     obtain ⟨_, ok, _⟩ := this
-    exact of_guard ok
+    exact (Bool.and_eq_true _ _ ▸ of_guard ok).1
+  · intro block' isBlock' parts step hs
+    have := each step hs
+    simp only [Option.bind_eq_some_iff] at this
+    obtain ⟨_, ok, _⟩ := this
+    have ok := (Bool.and_eq_true _ _ ▸ of_guard ok).2
+    cases isBlock.symm.trans isBlock'
+    simpa [parts] using ok
   · intro step hs
     have := each step hs
     simp only [Option.bind_eq_some_iff] at this
@@ -308,6 +318,16 @@ theorem no_verdict_without_a_proof (q : Question) (own : Tools) (all : List Deli
       obtain ⟨d, hd, ha⟩ := List.exists_of_findSome?_eq_some found
       exact ⟨d, hd, (attempt_is_proved ha).2⟩
   · rename_i no; simp [no] at h
+
+/-- **Only the model reads code.** If a reader says PASS or FAIL about a rule on a model with parts, neither this rule nor the
+rule of a premise uses a name that Lean itself has for bytes. This says nothing about the names of the model. -/
+theorem only_the_model_reads_code (q : Question) (own : Tools) (all : List Delivery) (n : Notices)
+    (h : q.read own all n ≠ .unknown) : ∃ d ∈ all, ∃ (steps : List Step) (last : Step), steps.getLast? = some last ∧
+      cidText last.rule.id = q.rule ∧
+      ∀ block, Source.block ⟨d.find, own.unpack⟩ dag (cidText last.rule.model) = some block → isBare block = false →
+        ∀ step ∈ steps, step.rule.isSealed own.lean = true := by
+  obtain ⟨d, hd, steps, last, model, proved, _⟩ := no_verdict_without_a_proof q own all n h
+  exact ⟨d, hd, steps, last, proved.isLast, proved.isTheRule, proved.sealed⟩
 
 theorem one_good_delivery_is_enough (q : Question) (own : Tools) (all : List Delivery) (d : Delivery) (there : d ∈ all)
     (good : (q.attempt own d).isSome) : q.verdict own all ≠ .unknown := by

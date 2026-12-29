@@ -1,0 +1,486 @@
+{
+"blocks": {
+"bafkreiakpslsfci2elipe2vamw5dnfyscuztbipka5wchr2cjdgegjgvxu": "ZXRob3R5cGUtcnVsZS12MQpjIEJ5dGVBcnJheQpjIEVxIDEKYyBOYXQKYSAxIDIKYyBCeXRlQXJyYXkubGVuZ3RoCmIgMAphIDQgNQphIDMgNgpuIDAKYSA3IDgKbCAwIDkK",
+"bafkreib6nnujfkudo2xt24deo45e3hus5s4lg2kvxu7lwpic54lm4eo67u": "ZXRob3R5cGUtcnVsZS12MQpjIEJ5dGVBcnJheQpjIEVxIDEKYyBCb29sCmEgMSAyCmMgRGVjaWRhYmxlLmRlY2lkZQphIDEgMApiIDAKYSA1IDYKYSA3IDYKYSA0IDgKYyBCeXRlQXJyYXkuaW5zdERlY2lkYWJsZUVxCmEgMTAgNgphIDExIDYKYSA5IDEyCmEgMyAxMwpjIEJvb2wudHJ1ZQphIDE0IDE1CmwgMCAxNgo=",
+"bafkreib6yt42req4tt5lkh2smuh7h6yks3um5jrr73kg4uuanohc6rqyke": "ZXRob3R5cGUtcnVsZS12MQpjIEJ5dGVBcnJheQpzIDAKcCAwIDEKYyBBcnJheSAwCmMgVUludDgKYSAzIDQKYyBSdWxlLnQxYjQ1N2Y1MWFlZTZhNzBhMjcyNWI1MGZhNjZiMzNmMmFmODU5MTQzMTFiMDVlYTM2NTRmZWRjN2Y0MjA5MDRiCmMgQnl0ZUFycmF5Lm1rCmIgMAphIDcgOAphIDYgOQpwIDUgMTAKdCAwIDFiNDU3ZjUxYWVlNmE3MGEyNzI1YjUwZmE2NmIzM2YyYWY4NTkxNDMxMWIwNWVhMzY1NGZlZGM3ZjQyMDkwNGIgMiAxMQphIDYgOApsIDAgMTMK",
+"bafkreibdayypbwtkth72qwoz6p7vzwaylvd3r53b6jaqjqwt5zcssrlrv4": "ZXRob3R5cGUtcnVsZS12MQpjIEJ5dGVBcnJheQpjIEVxIDEKYyBOYXQKYSAxIDIKYyBCeXRlQXJyYXkuc2l6ZQpiIDAKYSA0IDUKYSAzIDYKbiAwCmEgNyA4CmwgMCA5Cg==",
+"bafkreibgnz73odr53agssxctlj5bi6tdlfwkpnaiyq25vlbrcsjo6gmjja": "ZXRob3R5cGUtcnVsZS12MQpzIDEKYyBCeXRlQXJyYXkKYyBSdWxlLnRlYzAxMmMwNTU3OGQ2ZjE3Yjc3ZjZmZjRkZGRiMDhmMTI3MWUxNDRhYjc2YTllN2ZiYjdlYzliOTAxYmI1ZmMzCnAgMSAyCnQgMCBlYzAxMmMwNTU3OGQ2ZjE3Yjc3ZjZmZjRkZGRiMDhmMTI3MWUxNDRhYjc2YTllN2ZiYjdlYzliOTAxYmI1ZmMzIDAgMwpjIEVxIDEKYSA1IDEKYiAwCmogUnVsZS50ZWMwMTJjMDU1NzhkNmYxN2I3N2Y2ZmY0ZGRkYjA4ZjEyNzFlMTQ0YWI3NmE5ZTdmYmI3ZWM5YjkwMWJiNWZjMyAwIDcKYSA2IDgKYiAxCmEgOSAxMApwIDIgMTEKbCAxIDEyCg==",
+"bafkreibiet4dwtapne4k3dr4pdmjmxfnpd2krdomqphwpuptg76nwbsclq": "ZXRob3R5cGUtcnVsZS12MQpjIEJ5dGVBcnJheQpjIEJ5dGVBcnJheS5yZWMgMQpzIDAKbCAwIDIKYSAxIDMKYyBBcnJheSAwCmMgVUludDgKYSA1IDYKYyBUcnVlCmwgNyA4CmEgNCA5CmIgMAphIDEwIDExCmwgMCAxMgo=",
+"bafkreibzmwlz3u32rcmhaydnzq36ozq3op3uxboozijsgf4xdzd2veoav4": "ZXRob3R5cGUtcnVsZS12MQpjIEJ5dGVBcnJheQpjIFN0cmluZwpjIEVxIDEKYyBOYXQKYSAyIDMKYyBTdHJpbmcubGVuZ3RoCmIgMAphIDUgNgphIDQgNwpuIDAKYSA4IDkKcCAxIDEwCmwgMCAxMQo=",
+"bafkreidjeqnoxfupglbe2es6hmqbvy2ujulaykmoesxjtyp6je6o2jl6pa": "ZXRob3R5cGUtcnVsZS12MQpjIEJ5dGVBcnJheQpjIFN0cmluZwpjIEVxIDEKYSAyIDAKYiAwCmogU3RyaW5nIDAgNAphIDMgNQpiIDEKYSA2IDcKcCAxIDgKbCAwIDkK",
+"bafkreiefuycofheolfumcy5ylc467kb4bm4u7bb2pqeuvmf5wiz6o46a3u": "ZXRob3R5cGUtcnVsZS12MQpjIEJ5dGVBcnJheQpjIEFycmF5IDAKYyBVSW50OAphIDEgMgpjIEVxIDEKYSA0IDAKYiAxCmEgNSA2CmMgQnl0ZUFycmF5Lm1rCmIgMAphIDggOQphIDcgMTAKcCAzIDExCmwgMCAxMgo=",
+"bafkreiehpr5gkp54esupkp67yofo52k2pah5zf7xmqgnsocmzlj4xki4cm": "eNqVkT1vhDAMhvf+DM/odHwcA1srdejSdupS3eArpo0UwikJVBTx32sDB7orDN2M88TPi9NBSR4h66CobIleqoasU5WBDOJduNtD3/d3HShuhAE4b4U5W4JsP33Cy7eBGYquocsdcOqHFireGPXQerq3FtsFTTbQZ447Q4drKF63phvZtCrVNOyjMm5Yg8FyHFQ7yN6PfQBK7CtMcsOEwvA+UevHheLcvj2PxanK20F/UiYn+2SKilPkVGCtOcc4JlpRHW5U8fBnYwaD/g21PBtIl6fJPQ7BfHQM4EsZ76Rl6bPWaCVoAJoa0q9osRzmBpNIXhEL8q3skAu4pOeDBnU9uP9o0v9q0i1NOGsS1vwCZBDRTQ==",
+"bafkreielluodhrdxhlgb5pwx7t3kct52qkeqglh3seline7lvu4h57l4b4": "ZXRob3R5cGUtcnVsZS12MQpjIEJ5dGVBcnJheQpjIEVxIDEKYyBOYXQKYSAxIDIKYyBPd24ubGltaXQKYSAzIDQKbiAzCmEgNSA2CmwgMCA3Cg==",
+"bafkreiepvgptbvdwz3zxwubpc5yqp5htkx5ho47vjdv2g7lxhvrqyhomdq": "ZXRob3R5cGUtcnVsZS12MQpjIEJ5dGVBcnJheQpjIEVxIDEKYyBBcnJheSAwCmMgVUludDgKYSAyIDMKYSAxIDQKYyBCeXRlQXJyYXkuZGF0YQpiIDAKYSA2IDcKYSA1IDgKYSA5IDgKbCAwIDEwCg==",
+"bafkreif5wbahe7lupazmiddc74zmfv2oc57y3xtrow4i3waehxpwhzdat4": "ZXRob3R5cGUtcnVsZS12MQpjIEJ5dGVBcnJheQpjIEVxIDEKYSAxIDAKYiAxCmEgMiAzCmIgMAphIDQgNQpwIDAgNgpsIDAgNwo=",
+"bafkreif7aohkagzgkllkkoah7764rqb5qetrboz5bhy6awrwmajv7dazem": "ZXRob3R5cGUtcnVsZS12MQpjIEJ5dGVBcnJheQpjIEVxIDEKYSAxIDAKYyBQcm9kLm1rIDAgMAphIDMgMAphIDQgMApiIDAKYSA1IDYKYSA3IDYKaiBQcm9kIDAgOAphIDIgOQphIDEwIDYKbCAwIDExCg==",
+"bafkreifbsl34cplux5s4y2ioflwhpaffgseh7b3pshuuukqfqzg6y7txry": "ZXRob3R5cGUtcnVsZS12MQpjIEJ5dGVBcnJheQpjIFN0cmluZwpzIDAKcCAxIDIKcCAwIDMKYyBSdWxlLnRlZGRiNzY5MDg3YjJhZjcxMjA5NGY0ZmJmMmJmNjQ2NDMxNTQ1MTVkOTI2MDQ4MWZhOGI0YjhhNjM0MzBjMjUxCmMgU3RyaW5nLnRvQnl0ZUFycmF5CmIgMAphIDYgNwphIDUgOAphIDkgNwpwIDEgMTAKdCAwIGVkZGI3NjkwODdiMmFmNzEyMDk0ZjRmYmYyYmY2NDY0MzE1NDUxNWQ5MjYwNDgxZmE4YjRiOGE2MzQzMGMyNTEgNCAxMQpiIDEKYSA1IDEzCmEgMTQgNwpwIDEgMTUKbCAwIDE2Cg==",
+"bafkreifhootd6u6qztfko3b7mrfc3avqzvc4pz6hppa4nhsyp4n72z2wju": "ZXRob3R5cGUtcnVsZS12MQpjIEJ5dGVBcnJheQpjIEVxIDEKYyBBcnJheSAwCmMgVUludDgKYSAyIDMKYSAxIDQKYiAwCmogQnl0ZUFycmF5IDAgNgphIDUgNwphIDggNwpsIDAgOQo=",
+"bafkreih3qybqxtslzaoy6sw573s4cpxfjgx6ickzfb2fw6rx6zc6xs5jhq": "ZXRob3R5cGUtcnVsZS12MQpjIEJ5dGVBcnJheQpjIEVxIDEKYyBOYXQKYSAxIDIKYyBPd24uc2l6ZQpiIDAKYSA0IDUKYSAzIDYKYyBPd24ubGltaXQKYSA3IDgKbCAwIDkK",
+"bafkreihccggyi6lf6ntamwqhjfpotvkvksjjkladjec74y5bzyk7r2ea2a": "ZXRob3R5cGUtcnVsZS12MQpjIEJ5dGVBcnJheQpjIEVxIDEKYyBCb29sCmEgMSAyCmMgQkVxLmJlcSAwCmEgNCAwCmMgQnl0ZUFycmF5Lmluc3RCRXEKYSA1IDYKYiAwCmEgNyA4CmEgOSA4CmEgMyAxMApjIEJvb2wudHJ1ZQphIDExIDEyCmwgMCAxMwo=",
+"bafkreihifebfkrzakao4ucud7j4mh6dv3d6b2tw4waqmqwrk6xgmgijcym": "ZXRob3R5cGUtcnVsZS12MQpjIEJ5dGVBcnJheQpjIEVxIDEKYyBOYXQKYSAxIDIKYyBCeXRlQXJyYXkuc2l6ZQpiIDAKYSA0IDUKYSAzIDYKYyBPd24ubGltaXQKYSA3IDgKbCAwIDkK",
+"bafkreihpdp257nvmudx5ctehn2vw5jplyjqdx6kigss5ben3cstxaqf3ta": "ZXRob3R5cGUtcnVsZS12MQpjIEJ5dGVBcnJheQpjIFN0cmluZwpjIEVxIDEKYSAyIDAKYyBTdHJpbmcudG9CeXRlQXJyYXkKYiAwCmEgNCA1CmEgMyA2CmIgMQphIDcgOApwIDEgOQpsIDAgMTAK",
+"bafyreia4kfwumy2mi5d4h7tbws6u4ffiovtdqqxoegp5qnk5qtf7jdz3ai": "omVtb2RlbNgqWCUAAXESIJv66LUyWSlRBbIUhSsgqdpROmC+dbPhJPAazsPldiYbaXByZWRpY2F0ZdgqWCUAAVUSICgk+DtMD2k4rY48eNiWXK149KiNzIPPZ9HzN/zbBkJc",
+"bafyreia4lz7zqo2s2u7t6wm43lqxxquav3d5yiykge6ekg6p76k5bsieje": "o2RsZWFuZjQuMzcuMWVwYXJ0c4HYKlglAAFVEiCHfHplP7wkqPU/38OK7ulaeA/cl/dkDNk4TMrTy6kcE2hlbmNvZGluZ3dldGhvdHlwZS1uZGpzb24temxpYi12MQ==",
+"bafyreiaazn4xz4rv7ppgkhvpwcexa6rcqa5dmjvrjv2pxo227e5r6ub4bq": "omVtb2RlbNgqWCUAAXESIJv66LUyWSlRBbIUhSsgqdpROmC+dbPhJPAazsPldiYbaXByZWRpY2F0ZdgqWCUAAVUSICMGMPDaapn/qFnZ8/9c2BhdR7j3YfJBBMLT7kUpRXGv",
+"bafyreiafcebquxybmgvc5rcuw3zj77tnfaju23p4gfpmf3hvimrxroxhwy": "omVtb2RlbNgqWCUAAXESIJv66LUyWSlRBbIUhSsgqdpROmC+dbPhJPAazsPldiYbaXByZWRpY2F0ZdgqWCUAAVUSIL8DjqAbJlLWpTgH//3IwD2BJxC7PQnx4Fo2YBNfjBkj",
+"bafyreiakttenrqwlot3vy6r3ol4cc6flf46j55jxj5gfd2tlvyziyx42wu": "omVtb2RlbNgqWCUAAXESIJv66LUyWSlRBbIUhSsgqdpROmC+dbPhJPAazsPldiYbaXByZWRpY2F0ZdgqWCUAAVUSIO8b9d+2rKDv0UyHbqtupevCYDv5SDSl0JG7FKdwQLuY",
+"bafyreibgico25dssizdy4h3ec6jcgqbtr6wvogzaxcto3uzhmgizqiuzle": "omVtb2RlbNgqWCUAAXESIJv66LUyWSlRBbIUhSsgqdpROmC+dbPhJPAazsPldiYbaXByZWRpY2F0ZdgqWCUAAVUSID5raJKqg3avPXBkdzpNnpLsuLNpVb0+uz0C7xbOEd79",
+"bafyreibmrnsvawcdisv7rszeh2njwhoz2dlfpypiqcpqyhjoyoyesxmthu": "omVtb2RlbNgqWCUAAXESIJv66LUyWSlRBbIUhSsgqdpROmC+dbPhJPAazsPldiYbaXByZWRpY2F0ZdgqWCUAAVUSII+pnzDUds7ze1AvF3EH9PNV+ndz9Ujro313PWMMHcwc",
+"bafyreibp5ylbngctdlxki6nkj4chs4nt3suwc22ycapmkuyjcvsqwos4a4": "omVtb2RlbNgqWCUAAXESIJv66LUyWSlRBbIUhSsgqdpROmC+dbPhJPAazsPldiYbaXByZWRpY2F0ZdgqWCUAAVUSIKGS98E9dL9lzGkOKux3gKU0iH+Hb5HpSioFhk3sfneO",
+"bafyreibpdjg6uuid6vsgb5d7n3spoyiiogqa2m5m5i624avtrbbkuzjetm": "omVtb2RlbNgqWCUAAXESIJv66LUyWSlRBbIUhSsgqdpROmC+dbPhJPAazsPldiYbaXByZWRpY2F0ZdgqWCUAAVUSICZuf7cOPdgNKVxTWnoUemNZbKe0CMQ12qwxFJLvGYlI",
+"bafyreid4dx26bmpb3dfargxeuwzzivnrq3qjdybccyi7gjvdujmzw4apx4": "omVtb2RlbNgqWCUAAXESIJv66LUyWSlRBbIUhSsgqdpROmC+dbPhJPAazsPldiYbaXByZWRpY2F0ZdgqWCUAAVUSIGkkGuuWjzLCTRJeOyAa41RNFgwpjiSumeH+STztJX54",
+"bafyreie37lulkmszffiqlmququvsbko2ke5gbptvwpqsj4a2z3b6k5rgdm": "o2RsZWFuZjQuMzcuMWVwYXJ0c4BoZW5jb2Rpbmd3ZXRob3R5cGUtbmRqc29uLXpsaWItdjE=",
+"bafyreiem5ez5wi6u3ewvpbhsttdy4rsbhzvy427syxb2cao63euxe4x5fq": "omVtb2RlbNgqWCUAAXESIBxef5g7UtU/P1mc2uF7woCux9wjCjE8RRvP/5XQyQRJaXByZWRpY2F0ZdgqWCUAAVUSIItdHDPEdzrMHr7X/PahT7qCiQMs+5EWhpPrrTh+/XwP",
+"bafyreiezn25q54lqqzbchhcj7uumlquppduhjbfkywdqzpajkp47wq3lry": "omVtb2RlbNgqWCUAAXESIBxef5g7UtU/P1mc2uF7woCux9wjCjE8RRvP/5XQyQRJaXByZWRpY2F0ZdgqWCUAAVUSIPuGAwvOS8gdj0rd/uXBPuVJr+QJWSh0W3o39kXry6k8",
+"bafyreif2wj25h65rajd4eranas6leehyc3raghyvq6dk3mfxcyebcuh6ne": "omVtb2RlbNgqWCUAAXESIJv66LUyWSlRBbIUhSsgqdpROmC+dbPhJPAazsPldiYbaXByZWRpY2F0ZdgqWCUAAVUSIAp8lyKJGiLQ8mqgZbo2lxIVMzCh6gdsI8dCSMxDJNW9",
+"bafyreif6li5z6dxfiihjsnen6a3oewqz77tf6g7coxpc6gv2lh5gtw6ksm": "omVtb2RlbNgqWCUAAXESIJv66LUyWSlRBbIUhSsgqdpROmC+dbPhJPAazsPldiYbaXByZWRpY2F0ZdgqWCUAAVUSID7E+aiSHJz6tR9SZQ/z+wqW6M6mMf7UblKAa44vRhhR",
+"bafyreifbfq5agcsqdggil4u5fspsdvfoa62undl6szyum2yvhimjun6xci": "omVtb2RlbNgqWCUAAXESIJv66LUyWSlRBbIUhSsgqdpROmC+dbPhJPAazsPldiYbaXByZWRpY2F0ZdgqWCUAAVUSIL2wQHJ9dHgyxAxi/zLC104Xf43ecXW4jdgEPd9j5GCf",
+"bafyreifdbdr3tqfpjrab3n5byzk5aaglhcnsfquvcmyvqcjdu5yts73rzu": "omVtb2RlbNgqWCUAAXESIJv66LUyWSlRBbIUhSsgqdpROmC+dbPhJPAazsPldiYbaXByZWRpY2F0ZdgqWCUAAVUSIIWmBOKcjllowWO4WLnvqDwLOU+EOnwJSrC9sjPnc8Dd",
+"bafyreifm7ddz75ltkqhuipbrqlj4rgp665bioyqqljwncwie5vfrtxry6u": "omVtb2RlbNgqWCUAAXESIJv66LUyWSlRBbIUhSsgqdpROmC+dbPhJPAazsPldiYbaXByZWRpY2F0ZdgqWCUAAVUSIDlll53TeoiYcGBtzDfnZhtz90uFzsoTIxeXHkeqkcCv",
+"bafyreigmrj24fcdy3mdz7wgmrgunrndtb3wzzje6mdqohf3iusgqv7i344": "omVtb2RlbNgqWCUAAXESIJv66LUyWSlRBbIUhSsgqdpROmC+dbPhJPAazsPldiYbaXByZWRpY2F0ZdgqWCUAAVUSIOIRjYR5ZfNmBloHSV7p1VVUkpUsA0kF/mOhzhX46IDQ",
+"bafyreigrlq7hoghrxflujytmmkujjglwwpfrmx6yr57btk3esdxoaa4hre": "omVtb2RlbNgqWCUAAXESIJv66LUyWSlRBbIUhSsgqdpROmC+dbPhJPAazsPldiYbaXByZWRpY2F0ZdgqWCUAAVUSIKdzpj9T0MzKp2w/ZEotgrDNRcfnx3vBxp5Yfxv9Z1ZN",
+"bafyreihymgdrpzwfpsnfxdxgs2qwtsj7zimymzbnix7yhpcwntbddzwsvi": "omVtb2RlbNgqWCUAAXESIBxef5g7UtU/P1mc2uF7woCux9wjCjE8RRvP/5XQyQRJaXByZWRpY2F0ZdgqWCUAAVUSIOgpAlVHIFAdygqD+njD+HXY/B1O3LAgyFoq9czDISLD"
+},
+"rules": [
+{
+"what": "compares code",
+"rule": "bafyreifbfq5agcsqdggil4u5fspsdvfoa62undl6szyum2yvhimjun6xci",
+"opens": [],
+"hands": [],
+"table": [
+"ethotype-rule-v1",
+"c ByteArray",
+"c Eq 1",
+"a 1 0",
+"b 1",
+"a 2 3",
+"b 0",
+"a 4 5",
+"p 0 6",
+"l 0 7"
+]
+},
+{
+"what": "the size of the code",
+"rule": "bafyreiaazn4xz4rv7ppgkhvpwcexa6rcqa5dmjvrjv2pxo227e5r6ub4bq",
+"opens": [
+"ByteArray.size"
+],
+"hands": [],
+"table": [
+"ethotype-rule-v1",
+"c ByteArray",
+"c Eq 1",
+"c Nat",
+"a 1 2",
+"c ByteArray.size",
+"b 0",
+"a 4 5",
+"a 3 6",
+"n 0",
+"a 7 8",
+"l 0 9"
+]
+},
+{
+"what": "the data of the code",
+"rule": "bafyreibmrnsvawcdisv7rszeh2njwhoz2dlfpypiqcpqyhjoyoyesxmthu",
+"opens": [
+"ByteArray.data"
+],
+"hands": [],
+"table": [
+"ethotype-rule-v1",
+"c ByteArray",
+"c Eq 1",
+"c Array 0",
+"c UInt8",
+"a 2 3",
+"a 1 4",
+"c ByteArray.data",
+"b 0",
+"a 6 7",
+"a 5 8",
+"a 9 8",
+"l 0 10"
+]
+},
+{
+"what": "code made out of data",
+"rule": "bafyreifdbdr3tqfpjrab3n5byzk5aaglhcnsfquvcmyvqcjdu5yts73rzu",
+"opens": [
+"ByteArray.mk"
+],
+"hands": [],
+"table": [
+"ethotype-rule-v1",
+"c ByteArray",
+"c Array 0",
+"c UInt8",
+"a 1 2",
+"c Eq 1",
+"a 4 0",
+"b 1",
+"a 5 6",
+"c ByteArray.mk",
+"b 0",
+"a 8 9",
+"a 7 10",
+"p 3 11",
+"l 0 12"
+]
+},
+{
+"what": "a field out of the code",
+"rule": "bafyreigrlq7hoghrxflujytmmkujjglwwpfrmx6yr57btk3esdxoaa4hre",
+"opens": [
+"ByteArray.mk"
+],
+"hands": [],
+"table": [
+"ethotype-rule-v1",
+"c ByteArray",
+"c Eq 1",
+"c Array 0",
+"c UInt8",
+"a 2 3",
+"a 1 4",
+"b 0",
+"j ByteArray 0 6",
+"a 5 7",
+"a 8 7",
+"l 0 9"
+]
+},
+{
+"what": "the recursor of code",
+"rule": "bafyreia4kfwumy2mi5d4h7tbws6u4ffiovtdqqxoegp5qnk5qtf7jdz3ai",
+"opens": [
+"ByteArray.rec"
+],
+"hands": [],
+"table": [
+"ethotype-rule-v1",
+"c ByteArray",
+"c ByteArray.rec 1",
+"s 0",
+"l 0 2",
+"a 1 3",
+"c Array 0",
+"c UInt8",
+"a 5 6",
+"c True",
+"l 7 8",
+"a 4 9",
+"b 0",
+"a 10 11",
+"l 0 12"
+]
+},
+{
+"what": "a field out of a string",
+"rule": "bafyreid4dx26bmpb3dfargxeuwzzivnrq3qjdybccyi7gjvdujmzw4apx4",
+"opens": [
+"String.ofByteArray"
+],
+"hands": [],
+"table": [
+"ethotype-rule-v1",
+"c ByteArray",
+"c String",
+"c Eq 1",
+"a 2 0",
+"b 0",
+"j String 0 4",
+"a 3 5",
+"b 1",
+"a 6 7",
+"p 1 8",
+"l 0 9"
+]
+},
+{
+"what": "the bytes of a string by name",
+"rule": "bafyreiakttenrqwlot3vy6r3ol4cc6flf46j55jxj5gfd2tlvyziyx42wu",
+"opens": [
+"String.toByteArray"
+],
+"hands": [],
+"table": [
+"ethotype-rule-v1",
+"c ByteArray",
+"c String",
+"c Eq 1",
+"a 2 0",
+"c String.toByteArray",
+"b 0",
+"a 4 5",
+"a 3 6",
+"b 1",
+"a 7 8",
+"p 1 9",
+"l 0 10"
+]
+},
+{
+"what": "the length of a string",
+"rule": "bafyreifm7ddz75ltkqhuipbrqlj4rgp665bioyqqljwncwie5vfrtxry6u",
+"opens": [],
+"hands": [],
+"table": [
+"ethotype-rule-v1",
+"c ByteArray",
+"c String",
+"c Eq 1",
+"c Nat",
+"a 2 3",
+"c String.length",
+"b 0",
+"a 5 6",
+"a 4 7",
+"n 0",
+"a 8 9",
+"p 1 10",
+"l 0 11"
+]
+},
+{
+"what": "an instance that decides whether code is equal",
+"rule": "bafyreibgico25dssizdy4h3ec6jcgqbtr6wvogzaxcto3uzhmgizqiuzle",
+"opens": [
+"ByteArray.instDecidableEq"
+],
+"hands": [],
+"table": [
+"ethotype-rule-v1",
+"c ByteArray",
+"c Eq 1",
+"c Bool",
+"a 1 2",
+"c Decidable.decide",
+"a 1 0",
+"b 0",
+"a 5 6",
+"a 7 6",
+"a 4 8",
+"c ByteArray.instDecidableEq",
+"a 10 6",
+"a 11 6",
+"a 9 12",
+"a 3 13",
+"c Bool.true",
+"a 14 15",
+"l 0 16"
+]
+},
+{
+"what": "== between code",
+"rule": "bafyreigmrj24fcdy3mdz7wgmrgunrndtb3wzzje6mdqohf3iusgqv7i344",
+"opens": [
+"ByteArray.instBEq"
+],
+"hands": [],
+"table": [
+"ethotype-rule-v1",
+"c ByteArray",
+"c Eq 1",
+"c Bool",
+"a 1 2",
+"c BEq.beq 0",
+"a 4 0",
+"c ByteArray.instBEq",
+"a 5 6",
+"b 0",
+"a 7 8",
+"a 9 8",
+"a 3 10",
+"c Bool.true",
+"a 11 12",
+"l 0 13"
+]
+},
+{
+"what": "a field out of a pair with code",
+"rule": "bafyreiafcebquxybmgvc5rcuw3zj77tnfaju23p4gfpmf3hvimrxroxhwy",
+"opens": [],
+"hands": [],
+"table": [
+"ethotype-rule-v1",
+"c ByteArray",
+"c Eq 1",
+"a 1 0",
+"c Prod.mk 0 0",
+"a 3 0",
+"a 4 0",
+"b 0",
+"a 5 6",
+"a 7 6",
+"j Prod 0 8",
+"a 2 9",
+"a 10 6",
+"l 0 11"
+]
+},
+{
+"what": "a type with code in a field",
+"rule": "bafyreibpdjg6uuid6vsgb5d7n3spoyiiogqa2m5m5i624avtrbbkuzjetm",
+"opens": [],
+"hands": [],
+"table": [
+"ethotype-rule-v1",
+"s 1",
+"c ByteArray",
+"c Rule.tec012c05578d6f17b77f6ff4dddb08f1271e144ab76a9e7fbb7ec9b901bb5fc3",
+"p 1 2",
+"t 0 ec012c05578d6f17b77f6ff4dddb08f1271e144ab76a9e7fbb7ec9b901bb5fc3 0 3",
+"c Eq 1",
+"a 5 1",
+"b 0",
+"j Rule.tec012c05578d6f17b77f6ff4dddb08f1271e144ab76a9e7fbb7ec9b901bb5fc3 0 7",
+"a 6 8",
+"b 1",
+"a 9 10",
+"p 2 11",
+"l 1 12"
+]
+},
+{
+"what": "a type whose constructor takes a string apart",
+"rule": "bafyreibp5ylbngctdlxki6nkj4chs4nt3suwc22ycapmkuyjcvsqwos4a4",
+"opens": [
+"String.toByteArray"
+],
+"hands": [],
+"table": [
+"ethotype-rule-v1",
+"c ByteArray",
+"c String",
+"s 0",
+"p 1 2",
+"p 0 3",
+"c Rule.teddb769087b2af712094f4fbf2bf64643154515d9260481fa8b4b8a63430c251",
+"c String.toByteArray",
+"b 0",
+"a 6 7",
+"a 5 8",
+"a 9 7",
+"p 1 10",
+"t 0 eddb769087b2af712094f4fbf2bf64643154515d9260481fa8b4b8a63430c251 4 11",
+"b 1",
+"a 5 13",
+"a 14 7",
+"p 1 15",
+"l 0 16"
+]
+},
+{
+"what": "a type whose constructor makes code",
+"rule": "bafyreif6li5z6dxfiihjsnen6a3oewqz77tf6g7coxpc6gv2lh5gtw6ksm",
+"opens": [
+"ByteArray.mk"
+],
+"hands": [],
+"table": [
+"ethotype-rule-v1",
+"c ByteArray",
+"s 0",
+"p 0 1",
+"c Array 0",
+"c UInt8",
+"a 3 4",
+"c Rule.t1b457f51aee6a70a2725b50fa66b33f2af85914311b05ea3654fedc7f420904b",
+"c ByteArray.mk",
+"b 0",
+"a 7 8",
+"a 6 9",
+"p 5 10",
+"t 0 1b457f51aee6a70a2725b50fa66b33f2af85914311b05ea3654fedc7f420904b 2 11",
+"a 6 8",
+"l 0 13"
+]
+},
+{
+"what": "code handed to a name of the model",
+"rule": "bafyreiezn25q54lqqzbchhcj7uumlquppduhjbfkywdqzpajkp47wq3lry",
+"opens": [],
+"hands": [
+"Own.size"
+],
+"table": [
+"ethotype-rule-v1",
+"c ByteArray",
+"c Eq 1",
+"c Nat",
+"a 1 2",
+"c Own.size",
+"b 0",
+"a 4 5",
+"a 3 6",
+"c Own.limit",
+"a 7 8",
+"l 0 9"
+]
+},
+{
+"what": "the size of the code beside the model",
+"rule": "bafyreihymgdrpzwfpsnfxdxgs2qwtsj7zimymzbnix7yhpcwntbddzwsvi",
+"opens": [
+"ByteArray.size"
+],
+"hands": [],
+"table": [
+"ethotype-rule-v1",
+"c ByteArray",
+"c Eq 1",
+"c Nat",
+"a 1 2",
+"c ByteArray.size",
+"b 0",
+"a 4 5",
+"a 3 6",
+"c Own.limit",
+"a 7 8",
+"l 0 9"
+]
+},
+{
+"what": "the model is not used for code",
+"rule": "bafyreiem5ez5wi6u3ewvpbhsttdy4rsbhzvy427syxb2cao63euxe4x5fq",
+"opens": [],
+"hands": [],
+"table": [
+"ethotype-rule-v1",
+"c ByteArray",
+"c Eq 1",
+"c Nat",
+"a 1 2",
+"c Own.limit",
+"a 3 4",
+"n 3",
+"a 5 6",
+"l 0 7"
+]
+},
+{
+"what": "a name that nothing declares",
+"rule": "bafyreif2wj25h65rajd4eranas6leehyc3raghyvq6dk3mfxcyebcuh6ne",
+"opens": null,
+"hands": null,
+"table": [
+"ethotype-rule-v1",
+"c ByteArray",
+"c Eq 1",
+"c Nat",
+"a 1 2",
+"c ByteArray.length",
+"b 0",
+"a 4 5",
+"a 3 6",
+"n 0",
+"a 7 8",
+"l 0 9"
+]
+}
+]
+}

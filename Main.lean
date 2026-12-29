@@ -6,7 +6,9 @@ import Ethotype
   comes a third field, the table of the rule in hex.
 - With `check FOLDER` each line is a JSON object with a `name` and a question: `contracts` in hex, `values` and `proofs`, as in
   tests/questions.json. The folder has the blocks as files named by their CIDs, and what a stream unpacks to in `CID.unpacked`. The
-  answers follow the name. -/
+  answers follow the name.
+- With `seal FOLDER` each line is the CID of a rule. The answer is the names of Lean for bytes that the rule uses, a tab, and the
+  names of its model through which it handles code, with `-` for none. -/
 open Ethotype
 open Lean (Json)
 
@@ -61,6 +63,17 @@ def question (source : Source) (lean : Env) (j : Json) : Except String String :=
     unless verdict == (all.elim alone (·[i]?.getD .unknown)) do throw s!"The reader says {said verdict} about row {i}"
   return (all.map fun all => " ".intercalate (all.map said)).getD "refused"
 
+/-- What the sealed box says about a rule: the names of Lean for bytes that it uses, and the names of its model through which
+it handles code. -/
+def box (source : Source) (lean : Env) (id : String) : Option String := do
+  let block ← source.block dag id
+  let (model, table) ← readRule block
+  let rule ← Rule.read block (← source.block raw (cidText table))
+  let env ← source.model lean (cidText model)
+  guard (rule.isStatement env)
+  let names (all : List Lean.Name) := if all.isEmpty then "-" else " ".intercalate (all.map (·.toString false))
+  return names (rule.opens lean) ++ "\t" ++ names (rule.hands lean env)
+
 partial def eachLine (work : String → IO Unit) : IO Unit := do
   let input ← IO.getStdin
   let line ← input.getLine
@@ -69,11 +82,12 @@ partial def eachLine (work : String → IO Unit) : IO Unit := do
     eachLine work
 
 def main (args : List String) : IO UInt32 := do
-  if let ["check", folder] := args then
+  if let [kind, folder] := args then
     let source ← files folder
     Lean.initSearchPath (← Lean.findSysroot)
     let lean := (← Lean.importModules #[{ module := `Init }, { module := `Std }] {}).toKernelEnv
     eachLine fun line => do
+      if kind = "seal" then return ← IO.println ((box source lean line).getD "no rule")
       let j ← IO.ofExcept (Json.parse line)
       IO.println s!"{← IO.ofExcept (j.getObjValAs? String "name")}\t{← IO.ofExcept (question source lean j)}"
   else

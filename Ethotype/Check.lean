@@ -96,6 +96,56 @@ def Rule.isStatement (r : Rule) (model : Env) : Bool := Option.isSome do
   let env ← define env "rule" (ruleType r.inputs) (← (← terms r.table none).back?)
   guard (isSound env (`_ethotype.rule :: own))
 
+/-! ## The sealed box
+
+On a model with parts, only names of the model read code. A rule there compares code and hands it to names of its model. It
+uses none of the names that Lean itself has for bytes, so it cannot take the code apart beside the model. -/
+
+/-- Whether a name of `Init` or `Std` has `ByteArray` anywhere in its type. Such a name can take bytes apart, or make code
+out of other data. `ByteArray` itself is only the type. `Eq` has no `ByteArray` in its type, so to compare stays free, and
+an instance for `ByteArray` has it, so `==` and `if code = x` do not. -/
+def handlesBytes (lean : Env) (name : Name) : Bool :=
+  name != `ByteArray && (lean.find? name).any fun it => (it.type.find? (·.isConstOf `ByteArray)).isSome
+
+/-- The names that a row uses. A field out of a structure is a use of its constructor: `String` is a structure over a
+`ByteArray`, and a field of it gives the bytes without any name. -/
+def Row.uses (env : Env) : Row → List Name
+  | .const name _ => [leanName name]
+  | .field name _ _ => match env.find? (leanName name) with
+    | some (.inductInfo type) => type.ctors
+    | _ => []
+  | _ => []
+
+/-- The names of Lean itself for bytes that a rule uses. The types that a rule brings are rows of its table, so their types
+and those of their constructors are read like its term. -/
+def Rule.opens (r : Rule) (lean : Env) : List Name :=
+  (r.table.toList.flatMap (Row.uses lean)).eraseDups.filter (handlesBytes lean)
+
+/-- A rule on a model with parts is sealed. This says nothing about the names of the model: one of them can hand out bytes,
+and `Rule.hands` lists them. -/
+def Rule.isSealed (r : Rule) (lean : Env) : Bool := (r.opens lean).isEmpty
+
+/-- The name of field `i` of a structure, as the name of its constructor's argument says. -/
+def fieldName? (env : Env) (type : Name) (i : Nat) : Option Name := do
+  let .inductInfo t ← env.find? type | none
+  let rec argument : Expr → Nat → Option Name
+    | .forallE name _ _ _, 0 => some (type ++ name)
+    | .forallE _ _ body _, k + 1 => argument body k
+    | _, _ => none
+  argument (← env.find? (← t.ctors.head?)).type (t.numParams + i)
+
+/-- The names of the model through which a rule handles code: those that it uses and that have `ByteArray` in their type.
+A field counts by its own name. Whoever shows a rule shows these, because no reader can tell from a type what such a name
+does with the bytes. -/
+def Rule.hands (r : Rule) (lean model : Env) : List Name :=
+  let used := r.table.toList.flatMap fun
+    | .const name _ => [leanName name]
+    | .field name i _ => ((fieldName? model (leanName name) i).filter (model.find? · |>.isSome)).toList
+        ++ Row.uses model (.field name i 0)
+    | _ => []
+  used.eraseDups.filter fun name => (lean.find? name).isNone && name != `ByteArray &&
+    (model.find? name).any fun it => (it.type.find? (·.isConstOf `ByteArray)).isSome
+
 /-- Whether the kernel accepts a proof. `env` is the model with the libraries that the proof names. -/
 def Step.isProof (s : Step) (env : Env) (contract : Bytes) (premises : List Rule) : Bool := Option.isSome do
   let env ← (s.rule :: premises).foldlM bring env
@@ -199,6 +249,7 @@ def answers (source : Source) (lean : Env) (contracts : List Bytes) (values : Li
   guard (1 ≤ values.length && values.length ≤ 100 && values.all (·.length = count))
   let id := cidText last.rule.model
   let model ← source.model lean id
+  let block ← source.block dag id
   let named := (steps.filterMap (·.head.library)).eraseDups
   let loaded ← named.mapM fun l => do
     guard (l ≠ id)
@@ -207,7 +258,7 @@ def answers (source : Source) (lean : Env) (contracts : List Bytes) (values : Li
   guard (named.isEmpty || loaded.any fun (_, _, chain) => named.all chain.contains)
   let env (s : Step) := (s.head.library.bind fun l => loaded.lookup l).elim model (·.1)
   for step in steps do
-    guard (step.rule.isStatement model)
+    guard (step.rule.isStatement model && (isBare block || step.rule.isSealed lean))
     let premises ← step.premises.mapM fun i => return (← steps[i]?).rule
     guard (step.isProof (env step) (← contracts[← step.contracts.head?]?) premises)
   return values.map (last.answer (← bring (env last) last.rule) (← contracts.head?))

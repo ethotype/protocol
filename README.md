@@ -87,7 +87,7 @@ Four files say what it all means:
 
 ## Write your own reader
 
-The files in [tests](tests) are for every language. [documents.json](tests/documents.json) has documents with the answer to each. [questions.json](tests/questions.json) has rules, proofs and models with what they show.
+The files in [tests](tests) are for every language. [documents.json](tests/documents.json) has documents with the answer to each. [questions.json](tests/questions.json) has rules, proofs and models with what they show. [seals.json](tests/seals.json) has rules with the names through which they handle code.
 
 To compare more, send your own blocks to both programs. This is the smallest document, `{"format": "ethotype-document-v1"}`:
 

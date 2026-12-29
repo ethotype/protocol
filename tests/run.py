@@ -57,6 +57,20 @@ def links(block):
 for n, answer in zip(names, ask([f"names\t{blocks[n['names']].hex()}\t{blocks[table(n['rule'])].hex()}" for n in names])):
     compare("names", n["name"], "yes" if n["good"] else "no", answer)
 
-print(f"{len(documents)} documents, {len(questions)} questions, {len(names)} names, {len(bad)} different")
+# The sealed box: which names of Lean for bytes does a rule use, and through which names of its model does it handle code?
+seals = json.loads((here / "seals.json").read_text())
+with tempfile.TemporaryDirectory() as folder:
+    for cid, block in seals["blocks"].items():
+        block = base64.b64decode(block)
+        (pathlib.Path(folder) / cid).write_bytes(block)
+        try:
+            (pathlib.Path(folder) / (cid + ".unpacked")).write_bytes(zlib.decompress(block))
+        except zlib.error:
+            pass
+    some = lambda all: " ".join(all) or "-"
+    for r, answer in zip(seals["rules"], ask([r["rule"] for r in seals["rules"]], "seal", folder)):
+        compare("seal", r["what"], "no rule" if r["opens"] is None else some(r["opens"]) + "\t" + some(r["hands"]), answer)
+
+print(f"{len(documents)} documents, {len(questions)} questions, {len(names)} names, {len(seals['rules'])} seals, {len(bad)} different")
 print(*bad, sep="\n", end="")
 sys.exit(bool(bad))
