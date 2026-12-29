@@ -108,21 +108,39 @@ def makesType : Expr → Bool
   | _ => false
 
 /-- Whether a name stands for bytes: `ByteArray`, or a definition that makes a type out of it, such as
-`abbrev Code := ByteArray`, or out of such a definition, and so on. -/
-partial def isBytes (env : Env) (name : Name) : Bool :=
-  name == `ByteArray || match env.find? name with
-    | some (.defnInfo d) => makesType d.type && d.value.getUsedConstants.any (isBytes env)
-    | _ => false
+`abbrev Code := ByteArray`, or out of such a definition, and so on. What is found for a name is kept in `known`, so no
+definition is read twice. -/
+partial def findBytes (env : Env) (name : Name) (known : Std.HashMap Name Bool) : Bool × Std.HashMap Name Bool :=
+  if name == `ByteArray then (true, known) else match known[name]?, env.find? name with
+    | some found, _ => (found, known)
+    | none, some (.defnInfo d) =>
+      if !makesType d.type then (false, known) else
+        -- A definition that is not safe can use itself, so it counts as read before its value is
+        let (found, known) := d.value.getUsedConstants.foldl (init := (false, known.insert name false)) fun (found, known) used =>
+          if found then (found, known) else findBytes env used known
+        (found, known.insert name found)
+    | none, _ => (false, known)
+
+def isBytes (env : Env) (name : Name) : Bool := (findBytes env name {}).1
 
 /-- Whether bytes are anywhere in the type of a name, under whatever name. -/
 def hasBytes (env : Env) (name : Name) : Bool :=
-  (env.find? name).any fun it => it.type.getUsedConstants.any (isBytes env)
+  (env.find? name).any fun it => (it.type.getUsedConstants.foldl (init := (false, {})) fun (found, known) used =>
+    if found then (found, known) else findBytes env used known).1
 
-/-- Whether a name of `Init` or `Std` has bytes anywhere in its type. Such a name can take bytes apart, or make code out of
-other data. `ByteArray` itself is only the type. `Eq` has no bytes in its type, so to compare stays free, and an instance
-for `ByteArray` has them, so `==` and `if code = x` do not. Bytes under another name count too, so this does not rest on
-what one version of Lean happens to define. -/
-def handlesBytes (lean : Env) (name : Name) : Bool := name != `ByteArray && hasBytes lean name
+/-- Whether a name of `Init` or `Std` has `ByteArray` anywhere in its type. Such a name can take bytes apart, or make code
+out of other data. `ByteArray` itself is only the type. `Eq` has no `ByteArray` in its type, so to compare stays free, and
+an instance for `ByteArray` has it, so `==` and `if code = x` do not.
+
+This is enough as long as Lean has no other name for the type through which bytes can be had. `underAnotherName` lists
+what there is, and tests/aliases.txt pins it for the version of Lean in Model.lean. -/
+def handlesBytes (lean : Env) (name : Name) : Bool :=
+  name != `ByteArray && (lean.find? name).any fun it => (it.type.find? (·.isConstOf `ByteArray)).isSome
+
+/-- Whether a name has bytes in its type only under another name. In `Init` and `Std` of the Lean in Model.lean these
+are a few names that take a value apart which only a name with `ByteArray` in its type can make, so none of them opens
+the box. Another version of Lean needs this looked at again. -/
+def underAnotherName (lean : Env) (name : Name) : Bool := hasBytes lean name && !handlesBytes lean name && name != `ByteArray
 
 /-- The names that a row uses. A field out of a structure is a use of its constructor: `String` is a structure over a
 `ByteArray`, and a field of it gives the bytes without any name. -/

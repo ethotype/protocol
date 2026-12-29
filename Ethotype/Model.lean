@@ -6,7 +6,8 @@ A model has the definitions that rules use, such as the EVM. A library has theor
 another library, and it can never change what a rule means.
 
 Both are a text in the format 3.1 of lean4export (https://github.com/leanprover/lean4export). The text is cut into parts, and
-each part is one zlib stream (RFC 1950) in a raw block of its own. -/
+each part is one zlib stream (RFC 1950) in a raw block of its own. No name in the text has a control character or a line
+separator, so nobody prints a line that the author of the text made up. -/
 namespace Ethotype
 
 /-- The version of Lean whose modules `Init` and `Std` are under every model. A model with another one needs another

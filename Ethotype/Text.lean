@@ -30,6 +30,13 @@ inductive Line where
   /-- Types that are defined together, and the recursors that the text lists for them. -/
   | types (levels : List Name) (parameters : Nat) (types : List Lean.InductiveType) (recursors : List (Name × Expr))
 
+/-- No part of a name has a control character or a line separator. Lean takes such a name between `«` and `»`, and whoever
+prints it would print a line that the author of the text made up. -/
+def isPrinted (part : String) : Bool :=
+  part.toList.all fun c => !(c.val < 0x20 || (0x7F ≤ c.val && c.val ≤ 0x9F) || c.val == 0x2028 || c.val == 0x2029)
+
+#guard isPrinted "term_∘_" && !isPrinted "n\nNotice" && !isPrinted "a\u2028b" && !isPrinted "tab\there"
+
 namespace Known
 variable (k : Known)
 
@@ -99,7 +106,7 @@ def readConstant (j : Json) : Option Line :=
 def readLine (line : String) : Option (Known × Option Line) := do
   let j ← (Json.parse line).toOption
   if let some i := nat j "in" then
-    let name ← (do let s ← value j "str"; return .str (← k.name s "pre") (← text s "str"))
+    let name ← (do let s ← value j "str"; return .str (← k.name s "pre") (← (text s "str").filter isPrinted))
       <|> (do let n ← value j "num"; return .num (← k.name n "pre") (← nat n "i"))
     return ({ k with names := k.names.insert i name }, none)
   if let some i := nat j "il" then

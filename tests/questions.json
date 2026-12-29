@@ -2882,6 +2882,26 @@
 "answers": [
 "PASS"
 ]
+},
+{
+"name": "a model with a line break in a name",
+"contracts": [
+"60f400"
+],
+"values": [
+[]
+],
+"proofs": [
+{
+"rule": "bafyreielnamn4jcq5x3piffrki5id6xjjcr4nlyu2w3syvukrplx3wwiue",
+"proof": "bafkreidsa4v7eqc32gjt3wtmane7wplc5jcj4m56uc743kx2kulkavpswe",
+"contracts": [
+0
+],
+"premises": []
+}
+],
+"answers": null
 }
 ],
 "names": [
@@ -3219,6 +3239,10 @@
 "bafyreiezn25q54lqqzbchhcj7uumlquppduhjbfkywdqzpajkp47wq3lry": "omVtb2RlbNgqWCUAAXESIBxef5g7UtU/P1mc2uF7woCux9wjCjE8RRvP/5XQyQRJaXByZWRpY2F0ZdgqWCUAAVUSIPuGAwvOS8gdj0rd/uXBPuVJr+QJWSh0W3o39kXry6k8",
 "bafkreibfhxyq3poxbf5lkoupdd2yj7rirb5uuhxaec4bopjjua2rijluhu": "eNoNyjkOgzAQQNE+p5gLEHnHLlOkjSJxgsGLCDhgWxBkTh83X6/4fp+2vSbfpbJtoftReD+GAUYMtfiPv1YmsxQx52u002Tn/ji+MR8puWOax7DU0+Ur4bwk0Z+Zx1KBg9DEUu2cREMVN9grRbi3KLQSwfTcM+kZIuFUKu3MaEXbqUbnrJEYDHTQ3Sw88734EIE2v3C/IZDmFXgTa/0Duf059g==",
 "bafyreia4lz7zqo2s2u7t6wm43lqxxquav3d5yiykge6ekg6p76k5bsieje": "o2RsZWFuZjQuMzcuMWVwYXJ0c4HYKlglAAFVEiCHfHplP7wkqPU/38OK7ulaeA/cl/dkDNk4TMrTy6kcE2hlbmNvZGluZ3dldGhvdHlwZS1uZGpzb24temxpYi12MQ==",
-"bafkreiehpr5gkp54esupkp67yofo52k2pah5zf7xmqgnsocmzlj4xki4cm": "eNqVkT1vhDAMhvf+DM/odHwcA1srdejSdupS3eArpo0UwikJVBTx32sDB7orDN2M88TPi9NBSR4h66CobIleqoasU5WBDOJduNtD3/d3HShuhAE4b4U5W4JsP33Cy7eBGYquocsdcOqHFireGPXQerq3FtsFTTbQZ447Q4drKF63phvZtCrVNOyjMm5Yg8FyHFQ7yN6PfQBK7CtMcsOEwvA+UevHheLcvj2PxanK20F/UiYn+2SKilPkVGCtOcc4JlpRHW5U8fBnYwaD/g21PBtIl6fJPQ7BfHQM4EsZ76Rl6bPWaCVoAJoa0q9osRzmBpNIXhEL8q3skAu4pOeDBnU9uP9o0v9q0i1NOGsS1vwCZBDRTQ=="
+"bafkreiehpr5gkp54esupkp67yofo52k2pah5zf7xmqgnsocmzlj4xki4cm": "eNqVkT1vhDAMhvf+DM/odHwcA1srdejSdupS3eArpo0UwikJVBTx32sDB7orDN2M88TPi9NBSR4h66CobIleqoasU5WBDOJduNtD3/d3HShuhAE4b4U5W4JsP33Cy7eBGYquocsdcOqHFireGPXQerq3FtsFTTbQZ447Q4drKF63phvZtCrVNOyjMm5Yg8FyHFQ7yN6PfQBK7CtMcsOEwvA+UevHheLcvj2PxanK20F/UiYn+2SKilPkVGCtOcc4JlpRHW5U8fBnYwaD/g21PBtIl6fJPQ7BfHQM4EsZ76Rl6bPWaCVoAJoa0q9osRzmBpNIXhEL8q3skAu4pOeDBnU9uP9o0v9q0i1NOGsS1vwCZBDRTQ==",
+"bafyreielnamn4jcq5x3piffrki5id6xjjcr4nlyu2w3syvukrplx3wwiue": "omVtb2RlbNgqWCUAAXESIAuPIdZEhZg2Oxc2CEp05seTn1ipdlv+37Wl0NK6gZ+VaXByZWRpY2F0ZdgqWCUAAVUSIItdHDPEdzrMHr7X/PahT7qCiQMs+5EWhpPrrTh+/XwP",
+"bafkreidsa4v7eqc32gjt3wtmane7wplc5jcj4m56uc743kx2kulkavpswe": "eNoNyjkOwyAQQNE+p5gLODIewFCmSBtF8gnGMCjYjhfi9fah+XrF5/UzrdfMxZymKRS7gPejaaClcCWOPIz0HWXnFnXiHENIfVTR67PrXJLjcG3Vgb9r3/o0DyceR9wYEKQpnTDeK7JCo6Va6xLZkTRaBlsjV4orohKF0sbb1sm8C0PeO6soWCiguDl4LvfEYQCR/aL1RlBmj4BZVe4fnek5ww==",
+"bafyreialr4q5mrefta3dwfzwbbfhjzwhsopvrklwlp7n7nnf2djlvam7su": "o2RsZWFuZjQuMzcuMWVwYXJ0c4HYKlglAAFVEiDEF4GHKXPMa4VxNgDr3RveKJrGOUJnTCJ2Un30GaspGmhlbmNvZGluZ3dldGhvdHlwZS1uZGpzb24temxpYi12MQ==",
+"bafkreigec6ayokltzrvyk4jwadv52g66fcnmmokcm5gce5sspx2btkzjdi": "eNp1j71uwzAMhPc+hcFZMOxkqh4iydQlzUDEdENAP4FEuwgMv3tFx0nQIdBCHY73HSfwJAh2gj4mj6LTSClzDGBhW7d1A/M8f0zARWgNZEnquSYC26xf2P8GeJo+m+aNLXyXt4vCZ7KVXDhXPnbkqjLg0LFQV79iNv9DHmhw7Fletu0b1g5X0zmGvJwV0NPiHzLY42k2wLqwBN0BAeULnd4NqnbU6x66Ih03JwMXDpJVSvQzOCyYtqQ4GskdMKFfcs0K0v7Yk9xKng5gQG7Xe8UR3aDIUvAPGgp3KA=="
 }
 }

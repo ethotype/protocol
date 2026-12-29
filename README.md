@@ -87,7 +87,7 @@ Four files say what it all means:
 
 ## Write your own reader
 
-The files in [tests](tests) are for every language. [documents.json](tests/documents.json) has documents with the answer to each. [questions.json](tests/questions.json) has rules, proofs and models with what they show. [seals.json](tests/seals.json) has rules with the names through which they handle code, and [bytes.txt](tests/bytes.txt) has every name of Lean that a rule on a model with parts cannot use.
+The files in [tests](tests) are for every language. [documents.json](tests/documents.json) has documents with the answer to each. [questions.json](tests/questions.json) has rules, proofs and models with what they show. [seals.json](tests/seals.json) has rules with the names through which they handle code, [bytes.txt](tests/bytes.txt) has every name of Lean that a rule on a model with parts cannot use, and [aliases.txt](tests/aliases.txt) what Lean has of bytes under another name.
 
 To compare more, send your own blocks to both programs. This is the smallest document, `{"format": "ethotype-document-v1"}`:
 

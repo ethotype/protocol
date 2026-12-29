@@ -18,7 +18,6 @@ ByteArray.Iterator.mk.inj
 ByteArray.Iterator.mk.injEq
 ByteArray.Iterator.mk.noConfusion
 ByteArray.Iterator.mk.sizeOf_spec
-ByteArray.Iterator.noConfusion
 ByteArray.Iterator.rec
 ByteArray.Iterator.recOn
 ByteArray.Iterator.remainingBytes.match_1
@@ -332,7 +331,6 @@ IO.FS.Stream.Buffer.mk.inj
 IO.FS.Stream.Buffer.mk.injEq
 IO.FS.Stream.Buffer.mk.noConfusion
 IO.FS.Stream.Buffer.mk.sizeOf_spec
-IO.FS.Stream.Buffer.noConfusion
 IO.FS.Stream.Buffer.rec
 IO.FS.Stream.Buffer.recOn
 IO.FS.Stream.casesOn
@@ -342,7 +340,6 @@ IO.FS.Stream.mk.inj
 IO.FS.Stream.mk.injEq
 IO.FS.Stream.mk.noConfusion
 IO.FS.Stream.mk.sizeOf_spec
-IO.FS.Stream.noConfusion
 IO.FS.Stream.read
 IO.FS.Stream.readBinToEnd
 IO.FS.Stream.readBinToEndInto
@@ -358,7 +355,6 @@ IO.Process.BinOutput.mk.inj
 IO.Process.BinOutput.mk.injEq
 IO.Process.BinOutput.mk.noConfusion
 IO.Process.BinOutput.mk.sizeOf_spec
-IO.Process.BinOutput.noConfusion
 IO.Process.BinOutput.rec
 IO.Process.BinOutput.recOn
 IO.Process.BinOutput.stderr
@@ -416,11 +412,9 @@ Std.Http.Body.FromByteArray.fromByteArray
 Std.Http.Body.FromByteArray.mk
 Std.Http.Body.FromByteArray.mk._flat_ctor
 Std.Http.Body.FromByteArray.mk.noConfusion
-Std.Http.Body.FromByteArray.noConfusion
 Std.Http.Body.FromByteArray.rec
 Std.Http.Body.FromByteArray.recOn
 Std.Http.Body.Full.casesOn
-Std.Http.Body.Full.noConfusion
 Std.Http.Body.Full.ofByteArray
 Std.Http.Body.Full.rec
 Std.Http.Body.Full.recOn
@@ -428,7 +422,6 @@ Std.Http.Body.ToByteArray.casesOn
 Std.Http.Body.ToByteArray.mk
 Std.Http.Body.ToByteArray.mk._flat_ctor
 Std.Http.Body.ToByteArray.mk.noConfusion
-Std.Http.Body.ToByteArray.noConfusion
 Std.Http.Body.ToByteArray.rec
 Std.Http.Body.ToByteArray.recOn
 Std.Http.Body.ToByteArray.toByteArray
@@ -444,7 +437,6 @@ Std.Http.Chunk.mk.inj
 Std.Http.Chunk.mk.injEq
 Std.Http.Chunk.mk.noConfusion
 Std.Http.Chunk.mk.sizeOf_spec
-Std.Http.Chunk.noConfusion
 Std.Http.Chunk.ofByteArray
 Std.Http.Chunk.rec
 Std.Http.Chunk.recOn
@@ -461,7 +453,6 @@ Std.Http.Internal.ChunkedBuffer.mk.inj
 Std.Http.Internal.ChunkedBuffer.mk.injEq
 Std.Http.Internal.ChunkedBuffer.mk.noConfusion
 Std.Http.Internal.ChunkedBuffer.mk.sizeOf_spec
-Std.Http.Internal.ChunkedBuffer.noConfusion
 Std.Http.Internal.ChunkedBuffer.push
 Std.Http.Internal.ChunkedBuffer.rec
 Std.Http.Internal.ChunkedBuffer.recOn
@@ -471,7 +462,6 @@ Std.Http.Internal.Encode.encode
 Std.Http.Internal.Encode.mk
 Std.Http.Internal.Encode.mk._flat_ctor
 Std.Http.Internal.Encode.mk.noConfusion
-Std.Http.Internal.Encode.noConfusion
 Std.Http.Internal.Encode.rec
 Std.Http.Internal.Encode.recOn
 Std.Http.Internal.Mock.Client.getRecvChan
@@ -495,7 +485,6 @@ Std.Http.Internal.Outbox.State.mk.inj
 Std.Http.Internal.Outbox.State.mk.injEq
 Std.Http.Internal.Outbox.State.mk.noConfusion
 Std.Http.Internal.Outbox.State.mk.sizeOf_spec
-Std.Http.Internal.Outbox.State.noConfusion
 Std.Http.Internal.Outbox.State.queued
 Std.Http.Internal.Outbox.State.queued._default
 Std.Http.Internal.Outbox.State.rec
@@ -526,7 +515,6 @@ Std.Http.Transport.casesOn
 Std.Http.Transport.mk
 Std.Http.Transport.mk._flat_ctor
 Std.Http.Transport.mk.noConfusion
-Std.Http.Transport.noConfusion
 Std.Http.Transport.rec
 Std.Http.Transport.recOn
 Std.Http.Transport.recv
@@ -538,24 +526,20 @@ Std.Http.URI.EncodedQueryParam.ofByteArray!
 Std.Http.URI.EncodedQueryParam.ofByteArray?
 Std.Http.URI.EncodedQueryString.casesOn
 Std.Http.URI.EncodedQueryString.new
-Std.Http.URI.EncodedQueryString.noConfusion
 Std.Http.URI.EncodedQueryString.ofByteArray!
 Std.Http.URI.EncodedQueryString.ofByteArray?
 Std.Http.URI.EncodedQueryString.rec
 Std.Http.URI.EncodedQueryString.recOn
 Std.Http.URI.EncodedQueryString.toByteArray
-Std.Http.URI.EncodedQueryString.valid
 Std.Http.URI.EncodedSegment.ofByteArray!
 Std.Http.URI.EncodedSegment.ofByteArray?
 Std.Http.URI.EncodedString.casesOn
 Std.Http.URI.EncodedString.new
-Std.Http.URI.EncodedString.noConfusion
 Std.Http.URI.EncodedString.ofByteArray!
 Std.Http.URI.EncodedString.ofByteArray?
 Std.Http.URI.EncodedString.rec
 Std.Http.URI.EncodedString.recOn
 Std.Http.URI.EncodedString.toByteArray
-Std.Http.URI.EncodedString.valid
 Std.Http.URI.EncodedUserInfo.ofByteArray!
 Std.Http.URI.EncodedUserInfo.ofByteArray?
 Std.Http.URI.IsAllowedEncodedChars
@@ -587,14 +571,12 @@ Std.Sat.CNF.Clause.mk.inj
 Std.Sat.CNF.Clause.mk.injEq
 Std.Sat.CNF.Clause.mk.noConfusion
 Std.Sat.CNF.Clause.mk.sizeOf_spec
-Std.Sat.CNF.Clause.noConfusion
 Std.Sat.CNF.Clause.polarities
 Std.Sat.CNF.Clause.polarity.eq_1
 Std.Sat.CNF.Clause.rec
 Std.Sat.CNF.Clause.recOn
 Std.Slice.Internal.ByteSliceData.byteArray
 Std.Slice.Internal.ByteSliceData.casesOn
-Std.Slice.Internal.ByteSliceData.noConfusion
 Std.Slice.Internal.ByteSliceData.rec
 Std.Slice.Internal.ByteSliceData.recOn
 Std.Tactic.BVDecide.LRAT.lratProofToBinary
@@ -647,7 +629,6 @@ String.fromUTF8Lossy_utf8Encode_singleton_append
 String.fromUTF8_eq_ofByteArray
 String.getUTF8Byte.eq_1
 String.getUTF8Byte_eq_getElem
-String.noConfusion
 String.ofByteArray
 String.ofByteArray._flat_ctor
 String.ofByteArray.congr_simp
@@ -1121,7 +1102,6 @@ _private.Std.Http.Data.Body.Stream.0.Std.Http.Body.Channel.Incomplete.mk.inj
 _private.Std.Http.Data.Body.Stream.0.Std.Http.Body.Channel.Incomplete.mk.injEq
 _private.Std.Http.Data.Body.Stream.0.Std.Http.Body.Channel.Incomplete.mk.noConfusion
 _private.Std.Http.Data.Body.Stream.0.Std.Http.Body.Channel.Incomplete.mk.sizeOf_spec
-_private.Std.Http.Data.Body.Stream.0.Std.Http.Body.Channel.Incomplete.noConfusion
 _private.Std.Http.Data.Body.Stream.0.Std.Http.Body.Channel.Incomplete.pieces
 _private.Std.Http.Data.Body.Stream.0.Std.Http.Body.Channel.Incomplete.rec
 _private.Std.Http.Data.Body.Stream.0.Std.Http.Body.Channel.Incomplete.recOn
@@ -1135,8 +1115,6 @@ _private.Std.Http.Data.URI.Encoding.0.List.toByteArray.match_1.eq_1
 _private.Std.Http.Data.URI.Encoding.0.List.toByteArray.match_1.eq_2
 _private.Std.Http.Data.URI.Encoding.0.List.toByteArray.match_1.splitter
 _private.Std.Http.Data.URI.Encoding.0.Std.Http.URI.ByteArray.toList_toByteArray
-_private.Std.Http.Data.URI.Encoding.0.Std.Http.URI.EncodedQueryParam.encode._proof_1
-_private.Std.Http.Data.URI.Encoding.0.Std.Http.URI.EncodedQueryString.byteToHex._proof_1
 _private.Std.Http.Data.URI.Encoding.0.Std.Http.URI.EncodedQueryString.decode._proof_1
 _private.Std.Http.Data.URI.Encoding.0.Std.Http.URI.EncodedQueryString.decode._proof_2
 _private.Std.Http.Data.URI.Encoding.0.Std.Http.URI.EncodedQueryString.decodesTo._proof_1
@@ -1147,8 +1125,6 @@ _private.Std.Http.Data.URI.Encoding.0.Std.Http.URI.EncodedQueryString.mk.inj
 _private.Std.Http.Data.URI.Encoding.0.Std.Http.URI.EncodedQueryString.mk.injEq
 _private.Std.Http.Data.URI.Encoding.0.Std.Http.URI.EncodedQueryString.mk.noConfusion
 _private.Std.Http.Data.URI.Encoding.0.Std.Http.URI.EncodedQueryString.mk.sizeOf_spec
-_private.Std.Http.Data.URI.Encoding.0.Std.Http.URI.EncodedQueryString.push._proof_1
-_private.Std.Http.Data.URI.Encoding.0.Std.Http.URI.EncodedString.byteToHex._proof_1
 _private.Std.Http.Data.URI.Encoding.0.Std.Http.URI.EncodedString.decodeBytes
 _private.Std.Http.Data.URI.Encoding.0.Std.Http.URI.EncodedString.decodeBytes._proof_1
 _private.Std.Http.Data.URI.Encoding.0.Std.Http.URI.EncodedString.decodeBytes._proof_6
@@ -1159,7 +1135,6 @@ _private.Std.Http.Data.URI.Encoding.0.Std.Http.URI.EncodedString.mk.inj
 _private.Std.Http.Data.URI.Encoding.0.Std.Http.URI.EncodedString.mk.injEq
 _private.Std.Http.Data.URI.Encoding.0.Std.Http.URI.EncodedString.mk.noConfusion
 _private.Std.Http.Data.URI.Encoding.0.Std.Http.URI.EncodedString.mk.sizeOf_spec
-_private.Std.Http.Data.URI.Encoding.0.Std.Http.URI.EncodedString.push._proof_1
 _private.Std.Http.Data.URI.Encoding.0.Std.Http.URI.IsAllowedEncodedChars.push
 _private.Std.Http.Data.URI.Encoding.0.Std.Http.URI.IsAllowedEncodedQueryChars.mono
 _private.Std.Http.Data.URI.Encoding.0.Std.Http.URI.IsAllowedEncodedQueryChars.push
@@ -1193,8 +1168,6 @@ _private.Std.Http.Server.Connection.0.Std.Http.Server.Connection.Recv.bytes.injE
 _private.Std.Http.Server.Connection.0.Std.Http.Server.Connection.Recv.bytes.noConfusion
 _private.Std.Http.Server.Connection.0.Std.Http.Server.Connection.Recv.bytes.sizeOf_spec
 _private.Std.Http.Server.Connection.0.Std.Http.Server.Connection.Recv.casesOn
-_private.Std.Http.Server.Connection.0.Std.Http.Server.Connection.Recv.ctorElim
-_private.Std.Http.Server.Connection.0.Std.Http.Server.Connection.Recv.noConfusion
 _private.Std.Http.Server.Connection.0.Std.Http.Server.Connection.Recv.rec
 _private.Std.Http.Server.Connection.0.Std.Http.Server.Connection.Recv.recOn
 _private.Std.Http.Server.Connection.0.Std.Http.Server.Connection.handleRecvEvent.match_8
@@ -1208,7 +1181,6 @@ _private.Std.Http.Transport.0.Std.Http.Internal.Mock.SharedState.mk.inj
 _private.Std.Http.Transport.0.Std.Http.Internal.Mock.SharedState.mk.injEq
 _private.Std.Http.Transport.0.Std.Http.Internal.Mock.SharedState.mk.noConfusion
 _private.Std.Http.Transport.0.Std.Http.Internal.Mock.SharedState.mk.sizeOf_spec
-_private.Std.Http.Transport.0.Std.Http.Internal.Mock.SharedState.noConfusion
 _private.Std.Http.Transport.0.Std.Http.Internal.Mock.SharedState.rec
 _private.Std.Http.Transport.0.Std.Http.Internal.Mock.SharedState.recOn
 _private.Std.Http.Transport.0.Std.Http.Internal.Mock.SharedState.serverToClient

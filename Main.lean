@@ -9,7 +9,9 @@ import Ethotype
   answers follow the name.
 - With `seal FOLDER` each line is the CID of a rule. The answer is the names of Lean for bytes that the rule uses, a tab, and the
   names of its model through which it handles code, with `-` for none.
-- With `bytes` the answer is every name of `Init` and `Std` that a rule on a model with parts cannot use, one in each line. -/
+- With `bytes` the answer is every name of `Init` and `Std` that a rule on a model with parts cannot use, one in each line.
+- With `aliases` it is what `Init` and `Std` have of bytes under another name: after `type` a definition that makes a type out
+  of `ByteArray`, after `name` a name with such a type in its own type and without `ByteArray` there. -/
 open Ethotype
 open Lean (Json)
 
@@ -83,10 +85,13 @@ partial def eachLine (work : String → IO Unit) : IO Unit := do
     eachLine work
 
 def main (args : List String) : IO UInt32 := do
-  if args = ["bytes"] then
+  if args = ["bytes"] ∨ args = ["aliases"] then
     Lean.initSearchPath (← Lean.findSysroot)
     let lean := (← Lean.importModules #[{ module := `Init }, { module := `Std }] {}).toKernelEnv
-    let all := lean.constants.fold (init := #[]) fun all name _ => if handlesBytes lean name then all.push (name.toString false) else all
+    let which (name : Lean.Name) : Option String :=
+      if args = ["bytes"] then (if handlesBytes lean name then some "" else none)
+      else if name != `ByteArray && isBytes lean name then some "type " else if underAnotherName lean name then some "name " else none
+    let all := lean.constants.fold (init := #[]) fun all name _ => (which name).elim all fun kind => all.push (kind ++ name.toString false)
     for name in all.qsort (· < ·) do IO.println name
   else if let [kind, folder] := args then
     let source ← files folder
