@@ -84,6 +84,22 @@ A proof stays true for ever. What changes is whether it still answers what the u
 
 No list of an indexer counts here.
 
+## 6. Say what a model is
+
+A model has no name of its own, only its CID. A publisher can describe it in `models` of its [document](Ethotype/Document.lean): a `name`, in `summary` what the model describes, in `gaps` what it leaves out, and more in `details`.
+
+**Each publisher speaks for itself.** Anybody can describe any model, also one of somebody else. No name is the right one, and nobody keeps a register of them.
+
+| Who shows | Shows what |
+| --- | --- |
+| A reader with a rule | The words of the document that the rule came from |
+| Whoever shows a model by itself, such as an explorer | One entry for the CID, with every name and whose it is |
+
+- **Gaps add up.** Each gap that any document states is shown, with the name of who said it. A `summary` is the word of one publisher and is shown as that.
+- **Whoever shows them chooses whom to listen to**, because anybody can write a false warning about the model of others.
+- **A description never changes a verdict.** What counts for a verdict is in [section 5](#5-stay-current).
+- **A model without parts** describes no machine: a rule on it reads the code alone. Every reader calls it `code-alone`, and a document can add its own words.
+
 ## What an indexer answers
 
 | Request | Answer |

@@ -26,6 +26,12 @@ def readModel (b : Bytes) : Option (String × List Bytes) := do
   guard (encoding = textFormat && isVersion lean)
   return (lean, ← readParts 0 parts)
 
+/-- A model without parts describes no machine. A rule on it reads the code alone, so it holds wherever the code runs. -/
+def isBare (b : Bytes) : Bool := (readModel b).any (·.2.isEmpty)
+
+/-- What every reader calls a model without parts. No document has to name it. -/
+def bareName := "code-alone"
+
 /-- The block of a library: what it rests on and the parts. -/
 def readLibrary (b : Bytes) : Option (Bytes × List Bytes) := do
   let .map [("base", base), ("parts", parts), ("encoding", .text encoding)] ← decode b | none

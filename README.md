@@ -24,7 +24,7 @@ lake env python3 tests/run.py
 
 ## The document
 
-![The lists of a document: rules, proofs, replaced, places, older, indexers and blocks, each with the question that it answers.](diagrams/document.svg)
+![The lists of a document: rules, proofs, replaced, places, models, older, indexers and blocks, each with the question that it answers.](diagrams/document.svg)
 
 A document has no results. It says where a proof is, and what the proof shows comes out when somebody checks it.
 

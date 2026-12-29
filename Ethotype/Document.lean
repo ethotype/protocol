@@ -116,6 +116,13 @@ def places : Listing where
     let of (key : String) (r : Entry) := sortKey (get r key)
     of "chain" a ≠ of "chain" b || of "from" a ≠ of "from" b || of "fork" a = of "fork" b
 
+/-- What a publisher calls a model, what the model describes and what it leaves out. Each publisher speaks for itself
+here, and a document has one row for a model, so it cannot say two things about it. -/
+def models : Listing where
+  fields := [⟨"model", link dag, true⟩, ⟨"name", text isName, true⟩, ⟨"summary", line 160, false⟩,
+    ⟨"gaps", line 160, false⟩, ⟨"details", line 1200, false⟩]
+  sorted := ["model"]
+
 /-- Where a proof is. What came out of a check is not here. -/
 def proofs : Listing where
   fields := [⟨"rule", link dag, true⟩, ⟨"contract", fun | .bytes b => b.length = 32 | _ => false, true⟩,
@@ -136,7 +143,8 @@ def listOf (most : Nat) (good : Value → Bool) (once : Bool) : Value → Bool
 
 /-- Every key but `format` is optional, and a key that is not here is ignored. -/
 def keys : List (String × (Value → Bool)) := [
-  ("rules", rules.accepts), ("replaced", replaced.accepts), ("places", places.accepts), ("proofs", proofs.accepts),
+  ("rules", rules.accepts), ("replaced", replaced.accepts), ("places", places.accepts), ("models", models.accepts),
+  ("proofs", proofs.accepts),
   ("older", listOf 16 (link dag) true), ("indexers", listOf 8 (text isAddress) true),
   ("blocks", listOf 8192 (fun | .bytes b => !b.isEmpty | _ => false) false)]
 
