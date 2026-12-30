@@ -85,7 +85,7 @@ A proof stays true for ever. What changes is whether it still answers what the u
 | Which model describes a chain now | Both. Each one that knows the model has to agree, and at least one has to know it. |
 
 - `replaced` with the kind `outdated`: the verdict counts, and the user hears of the new one. With any other kind, also with one that the reader does not know, the answer is UNKNOWN.
-- `places`: the row of the latest fork that has begun has to name the model of the rule. A fork that nobody has described yet gives UNKNOWN. A row can name its fork with an ID that a node reports, and then the node has to report that one. For `eip155` this is the fork ID of EIP-2124. A row without it counts from its time on. This is about code at an address. A rule about nothing but the bytes needs no place, but if a list has one for its model, that counts.
+- `places`: the row of the latest fork that has begun has to name the model of the rule. A fork that nobody has described yet gives UNKNOWN. A row can name its fork by an ID. If a node reports the ID of its fork, it has to be the one of the row. If the node reports none, or the row has none, the time of the row counts. For `eip155` the ID is the one that a node gives with `eth_config`. This is about code at an address. A rule about nothing but the bytes needs no place, but if a list has one for its model, that counts.
 - A reader asks for each list again after a day at the latest. If it cannot be read, the last one that the reader has seen keeps counting, and the reader says so if that one is old. If it has never seen one, it says that a notice can go unseen.
 
 No list of an indexer counts here.
