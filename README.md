@@ -7,6 +7,8 @@ A platform says what it expects of a contract. A developer proves it. You check 
 - **[How the participants work together](PROTOCOL.md)**: publish, find, fetch, check and stay current, and what an indexer answers.
 - **The formats**, on this page: what rules, proofs, models and documents look like.
 
+**Version 0.4, a Draft Specification.** [CHANGES.md](CHANGES.md) lists every change and says what the stages mean. The specification is under the [Community Specification License 1.0](LICENSE.md), which gives everyone who implements it the rights to do so, and [Scope.md](Scope.md) says what it covers.
+
 The formats and the reader are defined by a program in [Lean](https://lean-lang.org). Give it any bytes, and it says whether they are in order. Give it a question with its proofs, and it says PASS, FAIL or UNKNOWN. It also proves what the protocol promises: [no source, no gateway and no indexer can cause a PASS without a proof](PROTOCOL.md#what-is-promised).
 
 ```sh
@@ -15,7 +17,7 @@ lake env python3 tests/run.py
 ```
 
 ```
-228 documents, 83 questions, 13 names, 0 different
+253 documents, 88 questions, 13 names, 24 seals, 1232 closed names, 0 different
 ```
 
 ## How the formats fit together
