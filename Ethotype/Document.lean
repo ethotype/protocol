@@ -1,4 +1,5 @@
 import Ethotype.Blocks
+import Ethotype.Model
 
 /-! # The document of a publisher
 
@@ -117,11 +118,15 @@ def places : Listing where
     of "chain" a ≠ of "chain" b || of "from" a ≠ of "from" b || of "fork" a = of "fork" b
 
 /-- What a publisher calls a model, what the model describes and what it leaves out. Each publisher speaks for itself
-here, and a document has one row for a model, so it cannot say two things about it. -/
+here, and a document has one row for a model, so it cannot say two things about it. No row uses the name that
+every reader has for the model without parts: nobody can dress a machine as the code alone. -/
 def models : Listing where
   fields := [⟨"model", link dag, true⟩, ⟨"name", text isName, true⟩, ⟨"summary", line 160, false⟩,
     ⟨"gaps", line 160, false⟩, ⟨"details", line 1200, false⟩]
   sorted := ["model"]
+  row r := match get r "name" with  -- the name of the model without parts is the readers' own
+    | some (.text name) => name != bareName
+    | _ => true
 
 /-- Where a proof is. What came out of a check is not here. -/
 def proofs : Listing where

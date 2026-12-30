@@ -102,7 +102,7 @@ A model has no name of its own, only its CID. A publisher can describe it in `mo
 - **Gaps add up.** Each gap that any document states is shown, with the name of who said it. A `summary` is the word of one publisher and is shown as that.
 - **Whoever shows them chooses whom to listen to**, because anybody can write a false warning about the model of others.
 - **A description never changes a verdict.** What counts for a verdict is in [section 5](#5-stay-current).
-- **A model without parts** describes no machine: a rule on it has nothing but the code and reads its bytes itself. Every reader calls it `code-alone`, and a document can add its own words.
+- **A model without parts** describes no machine: a rule on it has nothing but the code and reads its bytes itself. Every reader calls it `code-alone`. No document uses that name in `models`, so nobody can give it to a model with a machine. A document can describe the model without parts in its own words.
 
 ## What an indexer answers
 
