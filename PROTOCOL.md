@@ -112,9 +112,11 @@ A proof is about bytes: it names their number and their SHA-256. Code has up to 
 
 | Kind of chain | The code at an address | What else a rule can ask for |
 | --- | --- | --- |
-| `eip155` | The code of the account, as a node gives it with `eth_getCode` | The inputs `code:`, `storage:`, `address` and `chainid` of [Rule.lean](Ethotype/Rule.lean) |
+| `eip155` | The code of the account, as a node gives it with `eth_getCode` | The inputs of [Rule.lean](Ethotype/Rule.lean): with `code:` a further contract, whose address is in a storage slot of the first, and `storage:`, `address` and `chainid` |
 
 Another kind of chain has no row yet. There a reader asks about bytes, and a rule has no inputs but `wallet:`.
+
+**More than one piece.** A rule can ask for further pieces of code, such as a contract that the first one calls. Then the question names every piece by its bytes, and the first piece is the one that the question is about. The same first piece with another second one is another question, and can have another answer. How a reader finds the further pieces depends on the kind of chain as well.
 
 **Code can change.** An answer about an address is about the bytes that the reader found there for this answer. The next answer begins with reading them again. A reader that shows an earlier answer says from when it is.
 
