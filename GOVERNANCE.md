@@ -25,7 +25,7 @@ This page says how the working group applies them.
 
 - A decision is made in an issue or a pull request of this repository.
 - The maintainer says what the consensus is, after the views and objections of the participants were considered, and writes down there what was decided and on which grounds. Agreement of all is preferred and not required.
-- **Appeal.** Anybody can appeal with an issue whose title begins with `Appeal:`. The maintainer answers in writing within 30 days.
+- **Appeal.** Anybody can appeal with an issue or a pull request whose title begins with `Appeal:`. The maintainer answers in writing within 30 days.
 
 ## Stages
 
@@ -37,12 +37,16 @@ This page says how the working group applies them.
 
 Each approval is a row in [CHANGES.md](CHANGES.md) with its date, its commit and the issue or pull request that has the consensus. Without that row, a version stays at its stage.
 
+These are the stages of the governance policy. They defer nothing in the license: it calls every version that is not an Approved Specification a Draft Specification (section 9.6), so its commitments hold for a Pre-Draft too.
+
 ## Patent exclusions
 
-A contributor can exclude patent claims with an entry in **Exclusions** of [Notices.md](Notices.md):
+Section 3 of the license says when a contributor can exclude patent claims, with an entry in **Exclusions** of [Notices.md](Notices.md). This is a summary, and the license itself counts:
 
-- within 45 days after their own contribution (section 3.1 of the license). The date of a contribution is the date of its merge.
-- before a Draft Specification becomes an Approved Specification (section 3.2). That is what the 45 days of the announcement are for.
+- **After a contribution** (section 3.1): within 45 days of the date of that contribution. No notice is possible for material that was in a draft for more than 45 days before that contribution.
+- **Before a Draft Specification becomes an Approved Specification** (section 3.2): only for claims that could not have been excluded under section 3.1. It is no second chance for those.
+
+The repository records the date of each merge and of each announcement. That is a record for the working group. It does not decide how a period of the license runs.
 
 ## Withdrawal
 

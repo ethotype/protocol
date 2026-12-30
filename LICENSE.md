@@ -1,6 +1,6 @@
 # Licenses
 
-Each file in this repository is under one of two licenses. No file is under both.
+The specification and the source code of this repository are each under one of two licenses. No file of them is under both. The texts of the licenses and of the policies are copies with terms of their own, which each of them states.
 
 ## Specification License
 
@@ -34,7 +34,7 @@ This is a summary. The license itself counts.
 - **Copyright.** Everyone may copy, change and pass on the specification (section 1.1).
 - **Patents.** Each contributor licenses the patent claims that an implementation needs, at no charge, to every licensee (section 2.1). A licensee is whoever has accepted the license in one of the ways of its section 2.1.3: with the license in the root folder of the source code, with the license in what comes with the program, or with an entry in [Notices.md](Notices.md). A licensee gives the same license to the other licensees for its own implementation (section 2.1.2).
 - **An implementation** has all required portions of the specification (section 9.8). [CONFORMANCE.md](CONFORMANCE.md) says which they are for each role.
-- **Not covered:** claims that a contributor has excluded in [Notices.md](Notices.md) (section 3), and patents of anybody who has not contributed. The license is no assurance that an implementation infringes no rights of others (section 2.1.5).
+- **Not covered:** claims that were excluded in [Notices.md](Notices.md) (section 3), and patents of third parties who have made no grant under the license, neither as contributors nor as licensees. The license is no assurance that an implementation infringes no rights of others (section 2.1.5).
 
 ## Passing the specification on
 
