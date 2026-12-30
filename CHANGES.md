@@ -12,11 +12,12 @@ The names of the formats, such as `ethotype-document-v1`, count by themselves. A
 
 [CONFORMANCE.md](CONFORMANCE.md) says what an implementation of a version has to do.
 
-## 0.4, a Pre-Draft
+## 0.4, a Draft Specification
 
 | Date | Change | Commit |
 | --- | --- | --- |
-| 2026-12-30 | The text is under the Community Specification License 1.0 and the code under the MIT License, with a scope, notices, how the working group decides, and what an implementation has to do. | this one |
+| 2026-12-30 | **Approved as a Draft Specification** by the maintainer, who is the only participant. | the one that adds this row |
+| 2026-12-30 | The text is under the Community Specification License 1.0 and the code under the MIT License, with a scope, notices, how the working group decides, and what an implementation has to do. | `fa99be8`, `d99b27d`, `61572e9` |
 | 2026-12-30 | No document gives the name `code-alone` to a model. | `b79129c` |
 | 2026-12-29 | A name in the text of a model or a library has no control character and no line separator. | `4813634` |
 | 2026-12-29 | Only the model reads code: a rule on a model with parts that uses a name of Lean for bytes is no rule on that model. | `2228e86`, `3c226b9`, `8648dc5`, `4813634` |

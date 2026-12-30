@@ -35,7 +35,7 @@ This page says how the working group applies them.
 | Draft Specification | The basis of all further work. It can change. | Approval of the working group |
 | Approved Specification | The working group has reached what [Scope.md](Scope.md) describes. It does not change. | Approval of the working group, announced in an issue at least 45 days before |
 
-Each approval is a row in [CHANGES.md](CHANGES.md) with its date, its commit and the issue or pull request that has the consensus. Without that row, a version stays at its stage.
+Each approval is a row in [CHANGES.md](CHANGES.md) with its date, its commit and the issue or pull request that has the consensus. Without that row, a version stays at its stage. The first approval, of 0.4 as a Draft Specification, was made by the maintainer as the only participant, and its commit is the record.
 
 These are the stages of the governance policy. They defer nothing in the license: it calls every version that is not an Approved Specification a Draft Specification (section 9.6), so its commitments hold for a Pre-Draft too.
 

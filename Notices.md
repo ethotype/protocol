@@ -2,17 +2,29 @@
 
 ## Code of Conduct
 
-Contact for Code of Conduct issues or inquires:
+Contact for Code of Conduct issues or inquires: `johba37` on GitHub
 
 ## Maintainer and Editor
 
-Maintainer:
+Maintainer: Johann Barbie (`johba37` on GitHub)
 
-Editor:
+Editor: Johann Barbie (`johba37` on GitHub)
 
 ## Participants
 
 Each participant makes their own entry, with a commit or a pull request of their own, before their first contribution. [GOVERNANCE.md](GOVERNANCE.md) says more. With the entry they agree to the [Community Specification Contributor License Agreement 1.0](Contributor-License-Agreement.md).
+
+---------------------------------------------------------------------------------
+
+Name: Johann Barbie
+
+Takes part for (themselves, or the name of the company): personally, for no company
+
+Repository system identifier (e.g. GitHub ID): `johba37`
+
+Date: 2026-12-30
+
+Brings in material that was written before (which, and up to which commit): everything in this repository up to commit `61572e9`
 
 ---------------------------------------------------------------------------------
 
