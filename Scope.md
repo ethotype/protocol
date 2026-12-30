@@ -9,7 +9,7 @@ In scope:
 - the records that lead from a name in ENS or DNS to the document of a publisher,
 - what an indexer answers,
 - what a reader does with a rule, code and proofs, and when it says PASS, FAIL or UNKNOWN, also after a rule was replaced or a machine has changed,
-- the test files that say what every reader answers.
+- what a publisher, an indexer and a reader each have to do to implement it.
 
 Out of scope:
 

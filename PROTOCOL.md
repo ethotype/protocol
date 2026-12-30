@@ -2,7 +2,7 @@
 
 The formats say what a rule, a proof and a document are. This page says who does what with them.
 
-Version 0.4, a Draft Specification. See [CHANGES.md](CHANGES.md).
+Version 0.4, a Pre-Draft. See [CHANGES.md](CHANGES.md).
 
 ![The platform publishes a rule and names its document in ENS or DNS. The developer publishes a proof or sends it to an indexer. The reader finds both, fetches the blocks, takes the code from the chain and lets Lean check the proof.](diagrams/protocol.svg)
 

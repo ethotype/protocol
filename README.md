@@ -7,7 +7,7 @@ A platform says what it expects of a contract. A developer proves it. You check 
 - **[How the participants work together](PROTOCOL.md)**: publish, find, fetch, check and stay current, and what an indexer answers.
 - **The formats**, on this page: what rules, proofs, models and documents look like.
 
-**Version 0.4, a Draft Specification.** [CHANGES.md](CHANGES.md) lists every change and says what the stages mean. The specification is under the [Community Specification License 1.0](LICENSE.md), which gives everyone who implements it the rights to do so, and [Scope.md](Scope.md) says what it covers.
+**Version 0.4, a Pre-Draft.** [CHANGES.md](CHANGES.md) lists every change and says what the stages mean, and [CONFORMANCE.md](CONFORMANCE.md) what an implementation has to do. The text is under the Community Specification License 1.0 and the code under the MIT License: [LICENSE.md](LICENSE.md) says what that grants. [Scope.md](Scope.md) says what the specification covers.
 
 The formats and the reader are defined by a program in [Lean](https://lean-lang.org). Give it any bytes, and it says whether they are in order. Give it a question with its proofs, and it says PASS, FAIL or UNKNOWN. It also proves what the protocol promises: [no source, no gateway and no indexer can cause a PASS without a proof](PROTOCOL.md#what-is-promised).
 
