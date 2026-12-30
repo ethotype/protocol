@@ -8,7 +8,7 @@
 <rect x="40" y="560" width="270" height="140" rx="14" fill="#fff8c5" stroke="#9a6700" stroke-width="2.5"/>
 <text x="64" y="602" font-size="26" font-weight="700" fill="#4d2d00" text-anchor="start">Developer</text>
 <text x="64" y="634" font-size="20" font-weight="400" fill="#57606a" text-anchor="start">proves a rule for</text>
-<text x="64" y="662" font-size="20" font-weight="400" fill="#57606a" text-anchor="start">a contract</text>
+<text x="64" y="662" font-size="20" font-weight="400" fill="#57606a" text-anchor="start">a program</text>
 <rect x="465" y="60" width="270" height="112" rx="14" fill="#ddf4ff" stroke="#0969da" stroke-width="2.5"/>
 <text x="489" y="102" font-size="26" font-weight="700" fill="#0a3069" text-anchor="start">Name</text>
 <text x="489" y="134" font-size="20" font-weight="400" fill="#57606a" text-anchor="start">one record in ENS or DNS</text>
@@ -22,7 +22,7 @@
 <text x="489" y="662" font-size="20" font-weight="400" fill="#57606a" text-anchor="start">of everybody</text>
 <rect x="890" y="60" width="270" height="112" rx="14" fill="#f6f8fa" stroke="#57606a" stroke-width="2.5"/>
 <text x="914" y="102" font-size="26" font-weight="700" fill="#24292f" text-anchor="start">Chain</text>
-<text x="914" y="134" font-size="20" font-weight="400" fill="#57606a" text-anchor="start">the code of the contract</text>
+<text x="914" y="134" font-size="20" font-weight="400" fill="#57606a" text-anchor="start">the code of the program</text>
 <rect x="890" y="290" width="270" height="200" rx="14" fill="#dafbe1" stroke="#1a7f37" stroke-width="2.5"/>
 <text x="914" y="332" font-size="26" font-weight="700" fill="#044f1e" text-anchor="start">Reader</text>
 <text x="914" y="364" font-size="20" font-weight="400" fill="#57606a" text-anchor="start">a wallet or a tool</text>

@@ -9,7 +9,7 @@ Version 0.4, a Draft Specification. See [CHANGES.md](CHANGES.md).
 | Who | Does what | Needs |
 | --- | --- | --- |
 | **Platform** | Publishes rules, and says when one is out of date or wrong | A name in ENS or DNS, a node of IPFS |
-| **Developer** | Proves a rule for a contract. Anybody else can do that too. | Nothing. With a name the proof is listed under it. |
+| **Developer** | Proves a rule for a program. Anybody else can do that too. | Nothing. With a name the proof is listed under it. |
 | **Indexer** | Lists the proofs of everybody and hands out their blocks | A web address |
 | **Reader** | Asks a question and checks the proof itself, in a wallet or a tool | Lean |
 
@@ -39,11 +39,11 @@ The value is exactly this: no path, no IPNS name, no gateway, and one record onl
 
 ## 2. Find
 
-A question starts with a rule, named by its CID or as `example.eth/rule-name`, and with the code of a contract.
+A question starts with a rule, named by its CID or as `example.eth/rule-name`, and with code: the bytes of a program, or an address where they are.
 
 **From a name to its document.** An answer from DNS counts only with a valid DNSSEC signature. A record in ENS counts if the reader's own Ethereum node says so, or if two services that are independent of each other say the same. An error is no answer: it does not mean that the name has no document.
 
-**From a question to its proofs.** Each document lists proofs with the CID of the rule and the SHA-256 of the contract. Anybody's list will do. The usual order is
+**From a question to its proofs.** Each document lists proofs with the CID of the rule and the SHA-256 of the code. Anybody's list will do. The usual order is
 
 1. the document that the rule comes from, with the pages in `older`,
 2. other documents that the reader knows,
@@ -61,11 +61,11 @@ A block can come from anywhere: from IPFS, a gateway, an indexer, a folder, or f
 
 ## 4. Check
 
-The reader settles the question before it reads anything that a stranger has written for the proof: the rule from its CID, the model from the rule, the code from the chain or from a file. From these it writes the [sentence to prove](Ethotype/Statement.lean) itself. Then the kernel of Lean [compares the proof with it](Ethotype/Check.lean).
+The reader settles the question before it reads anything that a stranger has written for the proof: the rule from its CID, the model from the rule, the code from [its address](#from-an-address-to-code) or from a file. From these it writes the [sentence to prove](Ethotype/Statement.lean) itself. Then the kernel of Lean [compares the proof with it](Ethotype/Check.lean).
 
 | Answer | Meaning |
 | --- | --- |
-| PASS | It is proved that the rule holds for this contract |
+| PASS | It is proved that the rule holds for this code |
 | FAIL | It is proved that it does not |
 | UNKNOWN | Everything else |
 
@@ -85,7 +85,7 @@ A proof stays true for ever. What changes is whether it still answers what the u
 | Which model describes a chain now | Both. Each one that knows the model has to agree, and at least one has to know it. |
 
 - `replaced` with the kind `outdated`: the verdict counts, and the user hears of the new one. With any other kind, also with one that the reader does not know, the answer is UNKNOWN.
-- `places`: the row of the latest fork that has begun has to name the model of the rule. A fork that nobody has described yet gives UNKNOWN. This is about contracts at an address. A rule about nothing but the bytes needs no place, but if a list has one for its model, that counts.
+- `places`: the row of the latest fork that has begun has to name the model of the rule. A fork that nobody has described yet gives UNKNOWN. A row can name its fork with an ID that a node reports, and then the node has to report that one. For `eip155` this is the fork ID of EIP-2124. A row without it counts from its time on. This is about code at an address. A rule about nothing but the bytes needs no place, but if a list has one for its model, that counts.
 - A reader asks for each list again after a day at the latest. If it cannot be read, the last one that the reader has seen keeps counting, and the reader says so if that one is old. If it has never seen one, it says that a notice can go unseen.
 
 No list of an indexer counts here.
@@ -105,6 +105,18 @@ A model has no name of its own, only its CID. A publisher can describe it in `mo
 - **Whoever shows them chooses whom to listen to**, because anybody can write a false warning about the model of others.
 - **A description never changes a verdict.** What counts for a verdict is in [section 5](#5-stay-current).
 - **A model without parts** describes no machine: a rule on it has nothing but the code and reads its bytes itself. Every reader calls it `code-alone`. No document uses that name in `models`, so nobody can give it to a model with a machine. A document can describe the model without parts in its own words.
+
+## From an address to code
+
+A proof is about bytes: it names their number and their SHA-256. Code has up to 24,576 bytes on every kind of machine: what is to be proved has to be small. Whoever asks about an address first gets the bytes that are there. What that means depends on the kind of chain, which is the first part of its name in CAIP-2, the common way to name chains, such as `eip155` in `eip155:1` for Ethereum:
+
+| Kind of chain | The code at an address | What else a rule can ask for |
+| --- | --- | --- |
+| `eip155` | The code of the account, as a node gives it with `eth_getCode` | The inputs `code:`, `storage:`, `address` and `chainid` of [Rule.lean](Ethotype/Rule.lean) |
+
+Another kind of chain has no row yet. There a reader asks about bytes, and a rule has no inputs but `wallet:`.
+
+**Code can change.** An answer about an address is about the bytes that the reader found there for this answer. The next answer begins with reading them again. A reader that shows an earlier answer says from when it is.
 
 ## What an indexer answers
 
@@ -141,7 +153,7 @@ These sentences are [proved in Lean](Ethotype/Reader.lean) for every reader that
 
 | Promise | Theorem |
 | --- | --- |
-| Without a proof that Lean accepts for this rule and this contract, there is no PASS and no FAIL. | `no_verdict_without_a_proof` |
+| Without a proof that Lean accepts for this rule and this code, there is no PASS and no FAIL. | `no_verdict_without_a_proof` |
 | A PASS or FAIL about a rule on a model with parts means that no rule behind it uses a name that Lean itself has for bytes. | `only_the_model_reads_code` |
 | The same proofs never give two different verdicts, wherever their blocks come from. | `who_delivers_makes_no_difference` |
 | If a good proof is among the first tries that a reader takes from one source, no other source can prevent the verdict. | `one_good_source_is_enough` |

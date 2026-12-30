@@ -16,6 +16,7 @@ The names of the formats, such as `ethotype-document-v1`, count by themselves. A
 
 | Date | Change | Commit |
 | --- | --- | --- |
+| 2026-12-30 | How a reader gets from an address to code depends on the kind of chain, and an answer about an address is about the code that was read for it. The limit of 24,576 bytes for code holds for every kind of machine. The text says code and program where it said contract. | this one |
 | 2026-12-30 | **Approved as a Draft Specification** by the maintainer, who is the only participant. | the one that adds this row |
 | 2026-12-30 | The text is under the Community Specification License 1.0 and the code under the MIT License, with a scope, notices, how the working group decides, and what an implementation has to do. | `fa99be8`, `d99b27d`, `61572e9` |
 | 2026-12-30 | No document gives the name `code-alone` to a model. | `b79129c` |

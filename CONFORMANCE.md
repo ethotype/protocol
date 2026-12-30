@@ -8,7 +8,7 @@ The definition in Lean in this repository says exactly which bytes are in order 
 
 | Required | Described in | Defined in | Tested by |
 | --- | --- | --- | --- |
-| A block has 1 to 1,048,576 bytes. Its name is its CID: version 1, SHA-256, codec raw or DAG-CBOR, written in base32 with the prefix `b`. | [Publish](PROTOCOL.md#1-publish) | [Blocks.lean](Ethotype/Blocks.lean) | [questions.json](tests/questions.json) |
+| A block has 1 to 1,048,576 bytes, and code has up to 24,576. Its name is its CID: version 1, SHA-256, codec raw or DAG-CBOR, written in base32 with the prefix `b`. | [Publish](PROTOCOL.md#1-publish) | [Blocks.lean](Ethotype/Blocks.lean) | [questions.json](tests/questions.json) |
 | Whoever gets a block computes its CID and takes the block only if that is the CID asked for. | [Fetch](PROTOCOL.md#3-fetch) | [Reader.lean](Ethotype/Reader.lean) | |
 | A document or a page is in order exactly if the definition says so. A key that the program does not know changes nothing. | [The document](README.md#the-document) | [Document.lean](Ethotype/Document.lean), [Facts.lean](Ethotype/Facts.lean) | [documents.json](tests/documents.json) |
 
@@ -40,6 +40,7 @@ Optional: which proofs it lists, whether it checks them, and the block that `che
 | --- | --- | --- | --- |
 | From a name to its document: DNS only with a valid DNSSEC signature, ENS from the reader's own node or from two independent services. An error is no answer. | [Find](PROTOCOL.md#2-find) | | |
 | It loads whole lists and searches them itself. It goes on after a proof that does not count, and takes at least four tries from each source, counted for each source alone. | [Find](PROTOCOL.md#2-find) | [Reader.lean](Ethotype/Reader.lean) | |
+| Asked about an address, it reads the code there for each answer, as the row of the kind of chain says. | [From an address to code](PROTOCOL.md#from-an-address-to-code) | | |
 | It settles rule, model and code first and writes the sentence to prove itself. | [Check](PROTOCOL.md#4-check) | [Statement.lean](Ethotype/Statement.lean) | [questions.json](tests/questions.json) |
 | PASS or FAIL only with a proof of that sentence that the kernel of Lean accepts. Everything else is UNKNOWN. | [Check](PROTOCOL.md#4-check) | [Check.lean](Ethotype/Check.lean), [Reader.lean](Ethotype/Reader.lean) | [questions.json](tests/questions.json) |
 | A rule on a model with parts that uses a name of Lean for bytes is no rule on that model. | [Check](PROTOCOL.md#4-check) | [Rule.lean](Ethotype/Rule.lean), [Model.lean](Ethotype/Model.lean) | [seals.json](tests/seals.json), [bytes.txt](tests/bytes.txt), [aliases.txt](tests/aliases.txt) |

@@ -1,6 +1,6 @@
 # The Ethotype protocol
 
-A platform says what it expects of a contract. A developer proves it. You check the proof yourself, whoever delivers it.
+A platform says what it expects of a program. A developer proves it. You check the proof yourself, whoever delivers it.
 
 ![The platform publishes a rule and names its document in ENS or DNS. The developer publishes a proof or sends it to an indexer. The reader finds both, fetches the blocks, takes the code from the chain and lets Lean check the proof.](diagrams/protocol.svg)
 
@@ -22,7 +22,7 @@ lake env python3 tests/run.py
 
 ## How the formats fit together
 
-![A domain names one document. The document lists rules and proofs. A proof is about one rule and one contract. A rule is written with a model, and a proof can use a library that rests on the same model.](diagrams/overview.svg)
+![A domain names one document. The document lists rules and proofs. A proof is about one rule and the code of one program. A rule is written with a model, and a proof can use a library that rests on the same model.](diagrams/overview.svg)
 
 ## The document
 
@@ -32,7 +32,7 @@ A document has no results. It says where a proof is, and what the proof shows co
 
 ## A rule
 
-This rule says that a contract has three bytes. Each row makes one term out of the rows before it, and the last row is the rule:
+This rule says that the code has three bytes. Each row makes one term out of the rows before it, and the last row is the rule:
 
 ![The table of the rule, and the same rule as a tree of terms.](diagrams/rule.svg)
 
@@ -40,7 +40,7 @@ The rows are `c` a name of Lean, `a` a function applied to something, `b` a vari
 
 ## A proof
 
-A proof has the same rows. This one proves the rule for the contract `60f400`:
+A proof has the same rows. This one proves the rule for the code `60f400`:
 
 ```
 ethotype-proof-v1 PASS RULE 3 480c18dd5a91639a76603eca4864f973e25e2aa031568d9bc4c1818addc95af9 - -
@@ -51,17 +51,17 @@ n 3
 a 2 3
 ```
 
-The first line has the CID of the rule, and the size and the SHA-256 of the contract. The last row says `Eq.refl 3`: three is three.
+The first line has the CID of the rule, and the size and the SHA-256 of the code. The last row says `Eq.refl 3`: three is three.
 
 ## A check
 
-![The reader writes the sentence to prove from the rule and the contract, and the kernel of Lean compares the proof with it. The answer is PASS, FAIL or UNKNOWN.](diagrams/check.svg)
+![The reader writes the sentence to prove from the rule and the code, and the kernel of Lean compares the proof with it. The answer is PASS, FAIL or UNKNOWN.](diagrams/check.svg)
 
 ## What changes when
 
 | What happens | What is new | What stays |
 | --- | --- | --- |
-| Somebody proves your rule for their contract | Their proof | Everything of yours, your record too |
+| Somebody proves your rule for their program | Their proof | Everything of yours, your record too |
 | You publish one more rule | The rule and your document | All other rules and their proofs |
 | You correct a rule | The rule, its proofs and your document, where `replaced` leads from the old rule to the new one | The model and all other rules |
 | A fork that your model covers | One row in `places` | All rules and proofs |
